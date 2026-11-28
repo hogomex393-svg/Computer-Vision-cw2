@@ -2,7 +2,7 @@
 
 We segment transparent regions pixel by pixel and display their masks over a USB camera image. The working system runs locally on a **Jetson Xavier NX 16GB** using **TensorRT FP32**. Cups are shown in green; glass installations such as windows are shown in orange.
 
-**Start here:** [complete submission ZIP](https://github.com/hogomex393-svg/Computer-Vision-cw2/releases/download/team10-submission-2026-11-28/Team10_sourcecode.zip), [demonstration video](media/Team10_demo.mp4), [five-minute live script](presentation/Team10_Live_Demo_Script.docx). [中文说明](README_zh.md).
+**Start here:** [complete submission ZIP](https://github.com/hogomex393-svg/Computer-Vision-cw2/releases/download/team10-submission-2026-11-28/Team10_sourcecode.zip), [demonstration video](https://github.com/hogomex393-svg/Computer-Vision-cw2/releases/download/team10-submission-2026-11-28/Team10_demo.mp4), [five-minute live script](presentation/Team10_Live_Demo_Script.docx). [中文说明](README_zh.md).
 
 The complete source ZIP contains the code, S1/V4 runtime models and narration assets. The final film is a separate submission file. A Git clone contains the source and final film; download and extract the [runtime models ZIP](https://github.com/hogomex393-svg/Computer-Vision-cw2/releases/download/team10-submission-2026-11-28/Team10_runtime_models.zip) into the repository root before inference.
 

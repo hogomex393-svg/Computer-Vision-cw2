@@ -4,7 +4,7 @@
 
 ## 交给老师的内容
 
-[完整源码包](https://github.com/hogomex393-svg/Computer-Vision-cw2/releases/download/team10-submission-2026-11-28/Team10_sourcecode.zip) 解压后包含 S1 与 V4 模型，可按根目录 README 运行。演示视频在 `media/Team10_demo.mp4`。现场英文讲解稿在 `presentation/Team10_Live_Demo_Script.docx`，每人一页，附中文动作提示。
+[完整源码包](https://github.com/hogomex393-svg/Computer-Vision-cw2/releases/download/team10-submission-2026-11-28/Team10_sourcecode.zip) 解压后包含 S1 与 V4 模型，可按根目录 README 运行。演示视频单独提交为 `Team10_demo.mp4`，GitHub 仓库中的副本位于 `media/Team10_demo.mp4`。现场英文讲解稿在 `presentation/Team10_Live_Demo_Script.docx`，每人一页，附中文动作提示。
 
 如果直接克隆 GitHub，先把 [运行模型包](https://github.com/hogomex393-svg/Computer-Vision-cw2/releases/download/team10-submission-2026-11-28/Team10_runtime_models.zip) 解压到仓库根目录。完整源码 ZIP 已经含有这些模型，不需要重复下载。
 
