@@ -36,3 +36,7 @@ video-production/qa/times-revision/bundle/
 video-production/public/demo_video.mp4
 !media/Team10_demo.mp4
 !demo/input_replay.mp4
+
+# The on-site speaking notes are local only.
+/presentation/
+/docs/LIVE_DEMO.md

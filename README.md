@@ -2,7 +2,7 @@
 
 We segment transparent regions pixel by pixel and display their masks over a USB camera image. The working system runs locally on a **Jetson Xavier NX 16GB** using **TensorRT FP32**. Cups are shown in green; glass installations such as windows are shown in orange.
 
-**Start here:** [complete submission ZIP](https://github.com/hogomex393-svg/Computer-Vision-cw2/releases/download/team10-submission-2026-11-28/Team10_sourcecode.zip), [demonstration video](https://github.com/hogomex393-svg/Computer-Vision-cw2/releases/download/team10-submission-2026-11-28/Team10_demo.mp4), [five-minute live script](presentation/Team10_Live_Demo_Script.docx). [中文说明](README_zh.md).
+**Start here:** [complete submission ZIP](https://github.com/hogomex393-svg/Computer-Vision-cw2/releases/download/team10-submission-2026-11-28/Team10_sourcecode.zip), [demonstration video](https://github.com/hogomex393-svg/Computer-Vision-cw2/releases/download/team10-submission-2026-11-28/Team10_demo.mp4). [中文说明](README_zh.md).
 
 The complete source ZIP contains the code, S1/V4 runtime models and narration assets. The final film is a separate submission file. A Git clone contains the source and final film; download and extract the [runtime models ZIP](https://github.com/hogomex393-svg/Computer-Vision-cw2/releases/download/team10-submission-2026-11-28/Team10_runtime_models.zip) into the repository root before inference.
 
@@ -57,7 +57,7 @@ S1 was selected using validation results. In a short S1 camera test the full app
 | `frontend/` | Optional laptop browser viewer |
 | `results/final/`, `results/jetson/` | Saved experiment and hardware evidence |
 | `video-production/` | Remotion code with bilingual narration timing |
-| `media/`, `presentation/` | Final film and live speaking script |
+| `media/` | Final film and bilingual subtitles |
 
 For full training see [host reproduction](docs/TRAINING_GUIDE.md). The public dataset is [Trans10K v1](https://xieenze.github.io/projects/TransLAB/TransLAB.html); the dataset and installed environments are not bundled.
 
@@ -71,7 +71,7 @@ npm ci
 npm run render
 ```
 
-The renderer was used on Windows with Chrome and Node 24. Adjust the browser path in `render-narrated.cjs` on another system. English narration uses the selected Katie voice; English captions appear above Chinese captions. The final film is approximately 4 minutes 8 seconds. [On-site demonstration sequence](docs/LIVE_DEMO.md).
+The renderer was used on Windows with Chrome and Node 24. Adjust the browser path in `render-narrated.cjs` on another system. English narration uses the selected Katie voice; English captions appear above Chinese captions. The final film is approximately 4 minutes 8 seconds.
 
 ## Team
 

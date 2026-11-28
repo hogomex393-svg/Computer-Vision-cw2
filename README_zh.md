@@ -4,7 +4,7 @@
 
 ## 交给老师的内容
 
-[完整源码包](https://github.com/hogomex393-svg/Computer-Vision-cw2/releases/download/team10-submission-2026-11-28/Team10_sourcecode.zip) 解压后包含 S1 与 V4 模型，可按根目录 README 运行。演示视频单独提交为 `Team10_demo.mp4`，GitHub 仓库中的副本位于 `media/Team10_demo.mp4`。现场英文讲解稿在 `presentation/Team10_Live_Demo_Script.docx`，每人一页，附中文动作提示。
+[完整源码包](https://github.com/hogomex393-svg/Computer-Vision-cw2/releases/download/team10-submission-2026-11-28/Team10_sourcecode.zip) 解压后包含 S1 与 V4 模型，可按根目录 README 运行。演示视频单独提交为 `Team10_demo.mp4`，GitHub 仓库中的副本位于 `media/Team10_demo.mp4`。
 
 如果直接克隆 GitHub，先把 [运行模型包](https://github.com/hogomex393-svg/Computer-Vision-cw2/releases/download/team10-submission-2026-11-28/Team10_runtime_models.zip) 解压到仓库根目录。完整源码 ZIP 已经含有这些模型，不需要重复下载。
 
@@ -33,4 +33,4 @@ S0–S3 是边界监督与知识蒸馏的四组受控实验。S1 按验证集成
 
 源码包包含视频制作代码与旁白素材。重制视频时需要另下载[原始录屏输入](https://github.com/hogomex393-svg/Computer-Vision-cw2/releases/download/team10-submission-2026-11-28/Team10_recorded_input.mp4)，保存到 `video-production/public/demo_video.mp4`。进入 `video-production` 后运行 `npm ci` 和 `npm run render`。
 
-明天无需讲完整视频。按[五分钟现场流程](docs/LIVE_DEMO.md)展示杯子，再讲同源对比，最后展示窗户和板卡即可。组员分工与代码导航见[英文首页](README.md)。
+组员分工与代码导航见[英文首页](README.md)。
