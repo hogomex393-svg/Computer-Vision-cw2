@@ -1,0 +1,245 @@
+1
+00:00:00,400 --> 00:00:01,967
+We are Team Ten.
+我们是 TEAM 10。
+
+2
+00:00:01,967 --> 00:00:07,667
+Our project is lightweight transparent object segmentation
+on Jetson Xavier NX.
+我们的项目是在 Jetson Xavier NX 上
+实现轻量透明物体分割。
+
+3
+00:00:07,667 --> 00:00:14,667
+We identify transparent regions pixel by pixel
+and display their masks over the camera image.
+我们逐像素识别透明区域，
+并将掩膜叠加到摄像头画面上。
+
+4
+00:00:15,100 --> 00:00:21,067
+Transparent objects inherit background appearance,
+which makes their boundaries difficult to distinguish.
+透明物体会继承背景外观，
+轮廓因而容易与周围环境混淆。
+
+5
+00:00:21,067 --> 00:00:28,967
+As the background changes, the task is to identify the visible object,
+rather than the texture seen through it.
+当背景变化时，我们要识别可见物体本身，
+而不是透过物体看到的纹理。
+
+6
+00:00:29,400 --> 00:00:34,900
+Our student combines MobileNetV3-Large
+with a lightweight multiscale decoder.
+学生模型采用 MobileNetV3-Large，
+搭配轻量多尺度解码器。
+
+7
+00:00:34,900 --> 00:00:40,367
+Features from different scales are fused
+to predict a class for each pixel.
+融合不同尺度的特征后，
+模型预测每个像素的类别。
+
+8
+00:00:40,800 --> 00:00:45,433
+Boundary supervision guides the shared features
+to learn object contours.
+边界辅助监督引导共享特征，
+额外学习物体轮廓。
+
+9
+00:00:45,433 --> 00:00:51,133
+The boundary head is removed after training,
+so it adds no inference branch.
+边界头在训练结束后移除，
+不增加部署时的推理分支。
+
+10
+00:00:51,567 --> 00:00:57,133
+We also test knowledge distillation,
+using SegFormer-B2 to guide the student.
+我们也测试知识蒸馏，
+用 SegFormer-B2 的输出指导学生。
+
+11
+00:00:57,133 --> 00:01:02,533
+The teacher guides training.
+Only the lightweight student runs on the board.
+教师参与训练，
+板端只运行轻量学生模型。
+
+12
+00:01:02,967 --> 00:01:08,467
+We train on Trans10K, using separate training,
+validation and test splits.
+我们使用 Trans10K，
+训练集与评估数据分别独立划分。
+
+13
+00:01:08,467 --> 00:01:15,233
+Each model is trained for twenty epochs with the same seed,
+so the training factors can be compared.
+每个模型使用相同随机种子训练二十轮，
+以比较训练因素的影响。
+
+14
+00:01:15,667 --> 00:01:21,000
+S0 is the student baseline.
+S1 adds boundary supervision.
+S0 是基础学生模型，
+S1 加入边界监督。
+
+15
+00:01:21,000 --> 00:01:26,933
+S2 uses distillation alone.
+S3 combines it with boundary supervision.
+S2 单独使用知识蒸馏，
+S3 结合蒸馏与边界监督。
+
+16
+00:01:26,933 --> 00:01:37,900
+S1 reaches 87.586% test mIoU,
+a gain of about 0.108 percentage points over S0.
+S1 的测试 mIoU 为 87.586%，
+比 S0 提高约 0.108 个百分点。
+
+17
+00:01:37,900 --> 00:01:45,533
+S3 scores slightly higher on the test set.
+Validation performance selects S1 for deployment.
+S3 的测试得分略高，
+部署模型仍按验证集成绩选择 S1。
+
+18
+00:01:45,967 --> 00:01:53,267
+S1 is exported through ONNX
+and runs on the board with TensorRT FP32.
+S1 经 ONNX 导出，
+通过 TensorRT FP32 在板端运行。
+
+19
+00:01:53,267 --> 00:02:00,533
+A short live USB camera test with S1
+achieves about 13.62 processed frames per second.
+S1 的短时 USB 摄像头测试，
+实际处理速度约为 13.62 帧每秒。
+
+20
+00:02:00,533 --> 00:02:09,933
+The mean GPU inference time is 15.60 milliseconds.
+This measures the network, rather than the complete application.
+平均 GPU 推理耗时为 15.60 毫秒，
+该数值衡量网络执行，而非完整应用。
+
+21
+00:02:10,367 --> 00:02:17,533
+We adapt S1 into V4 using a few partial labels
+to address missed cup regions and occlusion errors.
+我们以少量局部标签将 S1 适配为 V4，
+探索杯身漏分与遮挡误报的修正。
+
+22
+00:02:17,533 --> 00:02:24,167
+V4 varies across new scenes.
+We now show comparisons and on-board footage.
+V4 在新场景中的表现仍有差异，
+下面展示同源对比与板端实拍。
+
+23
+00:02:24,600 --> 00:02:29,900
+The same recorded input, processed by S1 and V4.
+原图、S1 与 V4 的同源对比。
+
+24
+00:02:30,333 --> 00:02:39,500
+This is the experimental V4 live view.
+Input is on the left and the overlay on the right.
+这是 V4 实验版本的实时画面，
+左侧为原图，右侧为分割叠加。
+
+25
+00:02:39,500 --> 00:02:49,067
+Green indicates transparent things.
+We move the cup to examine its boundary and background errors.
+绿色表示透明物件，
+移动杯子以观察轮廓变化与背景误报。
+
+26
+00:02:49,067 --> 00:02:55,333
+The liquid-filled part belongs to the cup.
+The hand and desk should remain background.
+杯内液体区域也属于杯身，
+手部和桌面应保持为背景。
+
+27
+00:02:58,367 --> 00:03:04,900
+The columns show input, S1 and V4.
+An opaque card now occludes the cup.
+三栏依次为原图、S1 和 V4，
+接着用不透明卡片遮挡杯子。
+
+28
+00:03:04,900 --> 00:03:09,700
+The target is the visible cup body.
+The card in front should be background.
+目标是可见杯身，
+前方的卡片应属于背景。
+
+29
+00:03:09,700 --> 00:03:14,633
+The two outputs are similar.
+Gaps remain in the visible cup below the card.
+两种输出较为接近，
+卡片下方的可见杯身仍存在缺口。
+
+30
+00:03:14,633 --> 00:03:20,900
+After the card is removed, the cup is visible again.
+移开卡片后，杯身重新可见。
+
+31
+00:03:21,333 --> 00:03:31,533
+Windows belong to the transparent stuff class.
+Their predicted regions are shown in orange.
+窗户对应透明设施类别，
+预测区域以橙色显示。
+
+32
+00:03:31,533 --> 00:03:40,267
+Opaque objects in front of the glass
+should be excluded from its mask.
+玻璃前的不透明物体，
+不应被并入玻璃区域。
+
+33
+00:03:40,267 --> 00:03:49,133
+Boundary errors remain near the curtain
+and around thin window frames.
+窗帘附近与细窗框处，
+仍能观察到边界误差。
+
+34
+00:03:49,133 --> 00:03:54,500
+Objects seen through a window differ
+from opaque objects placed in front of it.
+透过窗户看到的物体，
+与遮在玻璃前的物体需要区分。
+
+35
+00:03:54,933 --> 00:04:01,500
+This is the Xavier NX used in the project.
+The camera connects through USB.
+这是项目实际使用的 Xavier NX，
+摄像头通过 USB 接入。
+
+36
+00:04:01,500 --> 00:04:07,867
+Inference and overlay display run on the board,
+completing the working segmentation system.
+推理与叠加显示在板端完成，
+形成可运行的透明物体分割系统。

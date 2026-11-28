@@ -1,0 +1,216 @@
+{
+  "intro": [
+    [
+      0,
+      4,
+      "面向 Jetson 的轻量透明物体分割",
+      "Lightweight transparent object segmentation\non Jetson"
+    ],
+    [
+      4,
+      8,
+      "我们逐像素识别透明区域，\n并在摄像头画面上叠加显示。",
+      "We identify transparent regions pixel by pixel\nand overlay them on the camera image."
+    ],
+    [
+      8,
+      12,
+      "透明物体会继承背景外观，\n其轮廓容易与周围环境混淆。",
+      "Transparent objects inherit background appearance,\nwhich makes their boundaries difficult to distinguish."
+    ],
+    [
+      12,
+      16,
+      "学生模型采用 MobileNetV3-Large，\n搭配轻量多尺度解码器。",
+      "Our student combines MobileNetV3-Large\nwith a lightweight multiscale decoder."
+    ],
+    [
+      16,
+      20,
+      "融合不同尺度的特征后，\n模型预测每个像素的类别。",
+      "Features from different scales are fused\nto predict a class for each pixel."
+    ],
+    [
+      20,
+      24,
+      "第一项训练改动是边界辅助监督，\n让共享特征额外学习轮廓信息。",
+      "Boundary supervision guides the shared features\nto learn object contours."
+    ],
+    [
+      24,
+      28,
+      "边界头仅在训练时使用，\n部署时移除，不增加推理分支。",
+      "The boundary head is removed after training,\nso it adds no inference branch."
+    ],
+    [
+      28,
+      32,
+      "另一项改动是知识蒸馏，\n用 SegFormer-B2 的输出指导学生。",
+      "We also test knowledge distillation,\nusing SegFormer-B2 to guide the student."
+    ],
+    [
+      32,
+      36,
+      "教师参与训练，\n板端推理只运行轻量学生模型。",
+      "The teacher guides training.\nOnly the lightweight student runs on the board."
+    ],
+    [
+      36,
+      40,
+      "我们在 Trans10K 上训练，\n并对边界监督与蒸馏进行消融。",
+      "We train on Trans10K and run ablations\nof boundary supervision and distillation."
+    ],
+    [
+      40,
+      44,
+      "S0 是基础模型，\nS1 在此基础上加入边界监督。",
+      "S0 is the student baseline.\nS1 adds boundary supervision."
+    ],
+    [
+      44,
+      48,
+      "S2 单独使用知识蒸馏，\nS3 则结合边界监督与蒸馏。",
+      "S2 uses distillation alone.\nS3 combines it with boundary supervision."
+    ],
+    [
+      48,
+      54,
+      "S1 的测试 mIoU 为 87.586%，\n比 S0 提高约 0.108 个百分点。",
+      "S1 reaches 87.586% test mIoU,\na gain of about 0.108 percentage points over S0."
+    ],
+    [
+      54,
+      58,
+      "虽然 S3 的测试得分略高，\n部署模型仍按验证集成绩选为 S1。",
+      "S3 scores slightly higher on the test set.\nValidation performance selects S1 for deployment."
+    ],
+    [
+      58,
+      64,
+      "S1 经 ONNX 导出后，\n以 TensorRT FP32 在板端运行。",
+      "S1 is exported through ONNX\nand runs on the board with TensorRT FP32."
+    ],
+    [
+      64,
+      70,
+      "S1 的短时 USB 摄像头测试，\n实际处理速度约为 13.62 帧每秒。",
+      "A short live USB camera test with S1\nachieves about 13.62 processed frames per second."
+    ],
+    [
+      70,
+      76,
+      "我们还用少量实拍局部标签训练 V4，\n探索杯身漏分与遮挡误报的修正。",
+      "We adapt S1 into V4 using a few partial labels\nto address missed cup regions and occlusion errors."
+    ],
+    [
+      76,
+      80,
+      "V4 在新场景中的表现仍有差异，\n下面展示同源对比与板端实拍。",
+      "V4 varies across new scenes.\nWe now show comparisons and on-board footage."
+    ]
+  ],
+  "demo": [
+    [
+      0,
+      2.8,
+      "原图、S1 与 V4 的同源对比。",
+      "The same recorded input, processed by S1 and V4."
+    ],
+    [
+      3.1,
+      8,
+      "下面是 V4 实验版本的实时画面，\n左侧为原图，右侧为分割叠加。",
+      "This is the experimental V4 live view.\nInput is on the left and the overlay on the right."
+    ],
+    [
+      8,
+      13,
+      "绿色表示透明物件，\n用于观察杯身覆盖是否完整。",
+      "Green indicates transparent things.\nObserve how completely the cup body is covered."
+    ],
+    [
+      13,
+      18,
+      "缓慢移动杯子，\n观察边界变化与背景误报。",
+      "We move the cup slowly\nto examine boundary changes and background errors."
+    ],
+    [
+      18,
+      23,
+      "再改变杯子与背景的相对位置，\n查看分割是否保持稳定。",
+      "Changing the cup position relative to the background\ntests the stability of the prediction."
+    ],
+    [
+      23,
+      28.5,
+      "杯内液体区域也属于杯身，\n手部和桌面应保持为背景。",
+      "The liquid-filled part belongs to the cup.\nThe hand and desk should remain background."
+    ],
+    [
+      29,
+      33.5,
+      "接下来用不透明卡片遮挡杯子，\n三栏依次为原图、S1 和 V4。",
+      "An opaque card now occludes the cup.\nThe columns show input, S1 and V4."
+    ],
+    [
+      33.5,
+      38.5,
+      "理想输出只覆盖可见杯身，\n前方的卡片应当属于背景。",
+      "The target is the visible cup body.\nThe card in front should be background."
+    ],
+    [
+      38.5,
+      43.5,
+      "两种模型的输出较为接近，\n遮挡下方的杯身仍存在缺口。",
+      "The two outputs are similar.\nGaps remain in the visible cup below the card."
+    ],
+    [
+      44,
+      49.7,
+      "窗户对应透明设施类别，\n用橙色显示预测区域。",
+      "Windows belong to the transparent stuff class.\nTheir predicted regions are shown in orange."
+    ],
+    [
+      50.5,
+      55.5,
+      "玻璃前的不透明物体，\n不应被并入玻璃区域。",
+      "Opaque objects in front of the glass\nshould be excluded from its mask."
+    ],
+    [
+      55.5,
+      61,
+      "窗帘附近与细窗框处，\n仍能观察到边界误差。",
+      "Boundary errors remain near the curtain\nand around thin window frames."
+    ],
+    [
+      61,
+      67,
+      "随着视角改变，\n观察玻璃区域与周围背景的区分。",
+      "As the view changes, observe how the glass\nis separated from the surrounding background."
+    ],
+    [
+      67,
+      72.5,
+      "窗户后方可见的物体，\n与遮在玻璃前的物体需要区分。",
+      "Objects seen through a window differ\nfrom opaque objects placed in front of it."
+    ],
+    [
+      72.5,
+      77.5,
+      "当前结果展示了基本分割能力，\n对复杂背景仍需进一步改进。",
+      "The system segments the main glass regions,\nwhile complex backgrounds still cause errors."
+    ],
+    [
+      78,
+      84,
+      "这是实际使用的 Xavier NX 板卡，\n摄像头通过 USB 接入。",
+      "This is the Xavier NX used in the project.\nThe camera connects through USB."
+    ],
+    [
+      84,
+      90.8,
+      "板端完成推理并显示叠加结果，\n形成可运行的透明物体分割系统。",
+      "Inference and overlay display run on the board,\ncompleting the working segmentation system."
+    ]
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "source_type": "validation_still_image_replay",
+  "source": {
+    "source_type": "validation still-image replay, not live footage",
+    "fps": 10,
+    "records": [
+      {
+        "image": "validation/easy/images/10000.jpg",
+        "frames": 30,
+        "operation": "aspect-preserving center crop and resize"
+      },
+      {
+        "image": "validation/easy/images/10006.jpg",
+        "frames": 30,
+        "operation": "aspect-preserving center crop and resize"
+      },
+      {
+        "image": "validation/easy/images/10009.jpg",
+        "frames": 30,
+        "operation": "aspect-preserving center crop and resize"
+      }
+    ]
+  },
+  "selected": "S1",
+  "checkpoints": {
+    "S0": "8db362d193ee81de7c7021ebf7f82194a1dc53544491d89b60ffe72e254cab7c",
+    "S1": "7ccdcdeb3c29a82bb7ef7a6f86ff8aef19c1c502e1f18dd44bf0c88d4325da80"
+  },
+  "input_sha256": "96d7257799e25ba17c7f437a51b5c4bfe766ce79f56567c70392b299f4442351",
+  "frames": 90,
+  "nano_measurement": false,
+  "files": {
+    "input_replay.mp4": "98486d8fce6fbccf5c372be0186f05d1533fba44f0af085e2cee0ad6688f2183",
+    "S0.mp4": "0fe9d5eb5003dfc73f4a890f457738d3c81378fab330aaa4fd54445838ebecb5",
+    "final.mp4": "a24b0ca0ec8020a444b29b834fe2fb8f24d056348458cb92f5f089e6802ced3a",
+    "S0_timings.json": "8a0b44ddaf5264a690c4cbc173f17a9b8083e540d0b2b62290f40e8c51a6b7d2",
+    "final_timings.json": "c319953506d3769b663a93a97a33c10def19ac9570ca36e35a3dfcdfa7b54cbe"
+  }
+}

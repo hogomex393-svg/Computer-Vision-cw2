@@ -1,0 +1,157 @@
+{
+  "label_type": "partial interior rectangles assigned by visual inspection",
+  "ignore_index": 255,
+  "full_boundary_ground_truth": false,
+  "task": "class 1 includes visible cup body, label and liquid; opaque curtain/ceiling are class 0",
+  "independent_validation": false,
+  "requires_human_review_before_deployment": true,
+  "samples": [
+    {
+      "name": "old_cup_train",
+      "path": "source/nx_results/camera-review-20261119-133135/raw_frames/frame_00075.png",
+      "group": "old_cup_session",
+      "boxes": [
+        [
+          210,
+          365,
+          330,
+          430,
+          1
+        ],
+        [
+          225,
+          180,
+          315,
+          265,
+          1
+        ],
+        [
+          420,
+          15,
+          510,
+          60,
+          0
+        ],
+        [
+          420,
+          190,
+          520,
+          290,
+          0
+        ],
+        [
+          400,
+          60,
+          520,
+          110,
+          0
+        ],
+        [
+          20,
+          160,
+          75,
+          300,
+          0
+        ],
+        [
+          370,
+          395,
+          410,
+          425,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "filled_train",
+      "path": "source/nx_results/diagnosis-20261119-filled-845ff4/raw_frames/frame_00060.png",
+      "group": "new_cup_session",
+      "boxes": [
+        [
+          280,
+          355,
+          375,
+          425,
+          1
+        ],
+        [
+          280,
+          180,
+          380,
+          265,
+          1
+        ],
+        [
+          25,
+          8,
+          165,
+          35,
+          0
+        ],
+        [
+          470,
+          180,
+          590,
+          260,
+          0
+        ],
+        [
+          20,
+          360,
+          180,
+          430,
+          0
+        ],
+        [
+          10,
+          35,
+          150,
+          65,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "window_train",
+      "path": "source/window_centered.png",
+      "group": "window_session",
+      "boxes": [
+        [
+          245,
+          170,
+          400,
+          230,
+          0
+        ],
+        [
+          297,
+          355,
+          315,
+          425,
+          0
+        ],
+        [
+          465,
+          345,
+          545,
+          405,
+          2
+        ],
+        [
+          160,
+          290,
+          260,
+          310,
+          0
+        ],
+        [
+          371,
+          447,
+          387,
+          465,
+          0
+        ]
+      ]
+    }
+  ]
+}

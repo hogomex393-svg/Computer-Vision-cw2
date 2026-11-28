@@ -1,0 +1,199 @@
+{
+  "history": [
+    {
+      "step": 1,
+      "loss": 1.201813817024231
+    },
+    {
+      "step": 51,
+      "loss": 0.3337514102458954
+    },
+    {
+      "step": 101,
+      "loss": 0.20289410650730133
+    },
+    {
+      "step": 151,
+      "loss": 0.14642125368118286
+    },
+    {
+      "step": 201,
+      "loss": 0.1127784326672554
+    },
+    {
+      "step": 251,
+      "loss": 0.09088148176670074
+    },
+    {
+      "step": 300,
+      "loss": 0.07697927206754684
+    }
+  ],
+  "metadata": {
+    "source_sha256": "d40d57075811efd757904f9283445d7c362fc82681bc648db553b287f46de004",
+    "annotation": {
+      "label_type": "partial interior rectangles assigned by visual inspection",
+      "ignore_index": 255,
+      "full_boundary_ground_truth": false,
+      "task": "class 1 includes visible cup body, label and liquid; opaque curtain/ceiling are class 0",
+      "independent_validation": false,
+      "requires_human_review_before_deployment": true,
+      "samples": [
+        {
+          "name": "old_cup_train",
+          "path": "F:\\计算机视觉\\cw2\\算法诊断\\2026-11-19\\source\\nx_results\\camera-review-20261119-133135\\raw_frames\\frame_00075.png",
+          "group": "old_cup_session",
+          "boxes": [
+            [
+              210,
+              365,
+              330,
+              430,
+              1
+            ],
+            [
+              225,
+              180,
+              315,
+              265,
+              1
+            ],
+            [
+              420,
+              15,
+              510,
+              60,
+              0
+            ],
+            [
+              420,
+              190,
+              520,
+              290,
+              0
+            ],
+            [
+              400,
+              60,
+              520,
+              110,
+              0
+            ],
+            [
+              20,
+              160,
+              75,
+              300,
+              0
+            ],
+            [
+              370,
+              395,
+              410,
+              425,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "filled_train",
+          "path": "F:\\计算机视觉\\cw2\\算法诊断\\2026-11-19\\source\\nx_results\\diagnosis-20261119-filled-845ff4\\raw_frames\\frame_00060.png",
+          "group": "new_cup_session",
+          "boxes": [
+            [
+              280,
+              355,
+              375,
+              425,
+              1
+            ],
+            [
+              280,
+              180,
+              380,
+              265,
+              1
+            ],
+            [
+              25,
+              8,
+              165,
+              35,
+              0
+            ],
+            [
+              470,
+              180,
+              590,
+              260,
+              0
+            ],
+            [
+              20,
+              360,
+              180,
+              430,
+              0
+            ],
+            [
+              10,
+              35,
+              150,
+              65,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "window_train",
+          "path": "F:\\计算机视觉\\cw2\\算法诊断\\2026-11-19\\source\\window_centered.png",
+          "group": "window_session",
+          "boxes": [
+            [
+              245,
+              170,
+              400,
+              230,
+              0
+            ],
+            [
+              297,
+              355,
+              315,
+              425,
+              0
+            ],
+            [
+              465,
+              345,
+              545,
+              405,
+              2
+            ],
+            [
+              160,
+              290,
+              260,
+              310,
+              0
+            ],
+            [
+              371,
+              447,
+              387,
+              465,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    "steps": 300,
+    "updated_module": "last decoder refinement and classifier",
+    "preserve_unlabelled_kl_weight": 1.0,
+    "learning_rate": 0.0003,
+    "region_balanced_cross_entropy": true,
+    "independent_validation": false,
+    "approved_for_default": false
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "platform": "Linux-5.10.216-tegra-aarch64-with-glibc2.29",
+  "machine": "aarch64",
+  "python": "3.8.10",
+  "numpy": "1.17.4",
+  "device_model": "NVIDIA Jetson Xavier NX Developer Kit",
+  "ram_total_mib": 14884.93359375,
+  "l4t_release": "# R35 (release), REVISION: 6.4, GCID: 43803471, BOARD: t186ref, EABI: aarch64, DATE: Tue Jan 27 08:01:21 UTC 2026",
+  "jetpack": {
+    "exit_code": 1,
+    "output": "dpkg-query: no packages found matching nvidia-jetpack"
+  },
+  "power_mode": {
+    "exit_code": 0,
+    "output": "NV Power Mode: MODE_20W_6CORE\n8\nNVPM ERROR: Error opening /sys/kernel/nvpmodel_emc_cap/emc_iso_cap: 13\nNVPM ERROR: failed to read PARAM EMC: ARG MAX_FREQ: PATH /sys/kernel/nvpmodel_emc_cap/emc_iso_cap\nNVPM ERROR: Error opening /sys/devices/platform/c250000.i2c/i2c-7/7-0040/hwmon/hwmon5/curr1_max: 13\nNVPM ERROR: failed to read PARAM VDDIN_OC_LIMIT: ARG WARN: PATH /sys/devices/platform/c250000.i2c/i2c-7/7-0040/hwmon/hwmon5/curr1_max\nNVPM ERROR: Error opening /sys/devices/platform/c250000.i2c/i2c-7/7-0040/hwmon/hwmon5/curr1_crit: 13\nNVPM ERROR: failed to read PARAM VDDIN_OC_LIMIT: ARG CRIT: PATH /sys/devices/platform/c250000.i2c/i2c-7/7-0040/hwmon/hwmon5/curr1_crit"
+  },
+  "tegrastats": "/usr/bin/tegrastats",
+  "tensorrt": "8.5.2.2",
+  "target_matches": false
+}

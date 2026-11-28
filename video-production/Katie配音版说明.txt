@@ -1,0 +1,39 @@
+TEAM 10 — Katie 英文配音合成版
+2026-11-28
+
+成片
+output/TEAM10_Katie_Narrated_White.mp4
+1920 × 1080，30 fps，完整时长 247.90 秒（4 分 07.90 秒）。
+英文字幕在上，中文字幕在下。白底与之前的 Times New Roman 版一致，中文使用 SimSun 字形回退。
+
+本次修改
+S1 → V4 · scene adaptation 的文字锚点改为 x=1330、textAnchor=middle，与杯子中心及 Occlusion target schematic 共用中轴线。
+封面停留 14.70 秒，第二页停留 14.30 秒。其余页面按旁白实测时长安排。
+杯子遮挡与窗户比较分别归入对应章节，旁白顺序与动作过程对应。
+
+配音来源
+Katie - Audiobook & Documentary Narrator
+https://elevenlabs.io/voices/m4hBEimiy2ffkQ0hHMVD
+ElevenLabs 网页生成，Eleven v4，Stability 0.5，Similarity 0.75，Clone strength 0。
+所有正文均为项目讲解，未克隆组员声音。mp3 原件与用于合成的 48 kHz 单声道 wav 均在 public/narration。
+WAV 统一到 -18 LUFS，真峰值目标 -1.5 dB。旁白保持原始生成语速；实拍片段之间的观察停顿通过插入静音安排。
+S1 和 V4 分别读作 S one 与 V four，画面保留正式写法。完整生成文本见 output/TEAM10_Katie_English_Narration.txt。
+
+视频速度与裁切
+原 demo_video.mp4 的源画面范围为 0–2729 帧（30 fps），均保留。
+开头三栏比较的 90 帧延长为 172 帧，以容纳一句旁白。
+杯子遮挡源帧 1003–1153 从 150 帧延长为 450 帧，便于观察卡片下方的漏分。这是录制素材的慢放，不能作为实时处理速度测量。
+其他实拍部分保持原始播放速度。原有黑边与后期叠加标题已依照 crop-segments.json 裁去，周围使用白底。
+13.62 FPS 与 15.60 ms 来自此前独立的 S1 短时测试，未从这份慢放演示重新计算。
+
+字幕与时间轴
+src/narration-script.json 保存双语文本。
+src/narration-timeline.json 保存每段的语音时长及视频位置。字幕分句根据语音停顿辅助定位，时间轴以一帧为单位。
+output/TEAM10_Katie_Bilingual.srt 是可编辑的双语字幕。
+
+重新导出
+先 npm ci，再 npm run render。
+npm run qa 可导出逐章节检查图。
+node prepare-narration.cjs 可在更新音频后重新计算时间轴，需要项目自带的 FFmpeg。
+render-narrated.cjs 使用 Windows Chrome。迁移到其他电脑时可调整其中的浏览器路径。
+旧版视频与脚本仍然保留。

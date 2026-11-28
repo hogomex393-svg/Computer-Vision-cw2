@@ -1,0 +1,41 @@
+01-opening
+We are Team Ten. Our project is lightweight transparent object segmentation on Jetson Xavier NX. We identify transparent regions pixel by pixel and display their masks over the camera image.
+
+02-challenge
+Transparent objects inherit background appearance, which makes their boundaries difficult to distinguish. As the background changes, the task is to identify the visible object, rather than the texture seen through it.
+
+03-features
+Our student combines MobileNet version three Large with a lightweight multiscale decoder. Features from different scales are fused to predict a class for each pixel.
+
+04-boundary
+Boundary supervision guides the shared features to learn object contours. The boundary head is removed after training, so it adds no inference branch.
+
+05-distillation
+We also test knowledge distillation, using SegFormer B two to guide the student. The teacher guides training. Only the lightweight student runs on the board.
+
+06-data
+We train on Trans ten K, using separate training, validation and test splits. Each model is trained for twenty epochs with the same seed, so the training factors can be compared.
+
+07-ablation
+S zero is the student baseline. S one adds boundary supervision. S two uses distillation alone. S three combines it with boundary supervision. S one reaches eighty-seven point five eight six percent test mean intersection over union, a gain of about zero point one zero eight percentage points over S zero. S three scores slightly higher on the test set. Validation performance selects S one for deployment.
+
+08-deployment
+S one is exported through ONNX and runs on the board with Tensor R T, F P thirty-two. A short live U S B camera test with S one achieves about thirteen point six two processed frames per second. The mean G P U inference time is fifteen point six zero milliseconds. This measures the network, rather than the complete application.
+
+09-adaptation
+We adapt S one into V four using a few partial labels to address missed cup regions and occlusion errors. V four varies across new scenes. We now show comparisons and on-board footage.
+
+10-demo-comparison
+The same recorded input, processed by S one and V four.
+
+11-demo-cup
+This is the experimental V four live view. Input is on the left and the overlay on the right. Green indicates transparent things. We move the cup to examine its boundary and background errors. The liquid-filled part belongs to the cup. The hand and desk should remain background.
+
+12-demo-occlusion
+The columns show input, S one and V four. An opaque card now occludes the cup. The target is the visible cup body. The card in front should be background. The two outputs are similar. Gaps remain in the visible cup below the card. After the card is removed, the cup is visible again.
+
+13-demo-window
+Windows belong to the transparent stuff class. Their predicted regions are shown in orange. Opaque objects in front of the glass should be excluded from its mask. Boundary errors remain near the curtain and around thin window frames. Objects seen through a window differ from opaque objects placed in front of it.
+
+14-demo-hardware
+This is the Xavier N X used in the project. The camera connects through U S B. Inference and overlay display run on the board, completing the working segmentation system.

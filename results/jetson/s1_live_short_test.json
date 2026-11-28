@@ -1,0 +1,67 @@
+{
+  "status": "passed",
+  "mode": "infer",
+  "source_type": "live_usb",
+  "camera_media_saved": false,
+  "output_directory": "/home/zs2yx/cw2/nx_results/usb-live-20261119-130104",
+  "board_time": "2000-01-01T09:16:22.615355+08:00",
+  "board_clock_needs_check": true,
+  "requested_seconds": 20.0,
+  "camera": {
+    "node": "/dev/video0",
+    "driver": "uvcvideo",
+    "card": "\u7f57\u6280\u9ad8\u6e05\u7f51\u7edc\u6444\u50cf\u673a C93",
+    "bus": "usb-3610000.xhci-2.1",
+    "video_capture": true
+  },
+  "driver_buffer_request_accepted": true,
+  "negotiated": {
+    "width": 640.0,
+    "height": 480.0,
+    "camera_reported_fps": 30.0,
+    "fourcc": "MJPG"
+  },
+  "model": "S1",
+  "precision": "fp32",
+  "engine": "/home/zs2yx/cw2/nx_results/initial-20261118-162626/engines/S1_384_fp32.engine",
+  "input_size": 384,
+  "frame_shape": [
+    480,
+    640,
+    3
+  ],
+  "last_frame_brightness_std": 52.54005584108773,
+  "last_mask_class_counts": {
+    "0": 243246,
+    "2": 63954
+  },
+  "stop_reason": "duration_completed",
+  "duration_completed": true,
+  "frames": 273,
+  "wall_seconds": 20.042764671999976,
+  "processed_fps_wall": 13.620875386587004,
+  "gpu_inference": {
+    "count": 273,
+    "mean_ms": 15.600848784813515,
+    "p50_ms": 16.433759689331055,
+    "p95_ms": 17.33212814331055,
+    "fps": 64.09907651777509
+  },
+  "processing_after_capture": {
+    "count": 273,
+    "mean_ms": 69.20587674725441,
+    "p50_ms": 68.05193599996073,
+    "p95_ms": 78.4110463999923,
+    "fps": 14.449639929454008
+  },
+  "frame_age_after_capture_read": {
+    "count": 273,
+    "mean_ms": 86.55557872527888,
+    "p50_ms": 85.84966399996574,
+    "p95_ms": 104.99191040000824,
+    "fps": 11.553270334820676
+  },
+  "queue_dropped_frames": 316,
+  "frame_age_definition": "From completed capture read, not sensor exposure timestamp",
+  "camera_fps_is_not_model_fps": true
+}

@@ -21,3 +21,18 @@ docs/*.tmp
 local.*
 Moodle课程资料索引.json
 核查说明.txt
+
+# Final submission: code and film are in Git; reproducibility binaries are Release assets.
+checkpoints/
+models/
+adaptation/partial-occlusion-region-v4/*.pt
+adaptation/partial-occlusion-region-v4/*.onnx
+adaptation/partial-occlusion-region-v4/*.npz
+nx_results/
+video-production/node_modules/
+video-production/output/
+video-production/qa/narration/bundle/
+video-production/qa/times-revision/bundle/
+video-production/public/demo_video.mp4
+!media/Team10_demo.mp4
+!demo/input_replay.mp4

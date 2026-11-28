@@ -1,0 +1,41 @@
+{
+  "encoder_unchanged": true,
+  "changed_keys": [
+    "refine.0.0.weight",
+    "refine.0.1.weight",
+    "refine.0.1.bias",
+    "refine.0.3.weight",
+    "refine.0.4.weight",
+    "refine.0.4.bias",
+    "classifier.weight",
+    "classifier.bias"
+  ],
+  "numerical_checks": [
+    {
+      "model": "S1",
+      "image": "filled_cup.png",
+      "mask_agreement": 1.0,
+      "max_abs": 3.471970558166504e-05
+    },
+    {
+      "model": "S1",
+      "image": "window.png",
+      "mask_agreement": 1.0,
+      "max_abs": 3.8504600524902344e-05
+    },
+    {
+      "model": "V4",
+      "image": "filled_cup.png",
+      "mask_agreement": 1.0,
+      "max_abs": 3.528594970703125e-05
+    },
+    {
+      "model": "V4",
+      "image": "window.png",
+      "mask_agreement": 1.0,
+      "max_abs": 4.9591064453125e-05
+    }
+  ],
+  "python38_deployment_syntax": "passed",
+  "live_jetson_rerun": "not performed on this host; retained prior board evidence"
+}

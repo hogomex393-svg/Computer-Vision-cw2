@@ -1,0 +1,30 @@
+{
+  "engine": "/home/zs2yx/cw2/nx_results/initial-20261118-162626/engines/S1_384_fp32.engine",
+  "reference_sha256": "b2277dbaba48c16943b7fbbac8dd4bce0380c66bdc13948bd60905e5180c105e",
+  "measurements": [
+    {
+      "max_abs": 9.5367431640625e-06,
+      "mean_abs": 1.7820652828959282e-06,
+      "mask_agreement": 1.0,
+      "passed": true
+    },
+    {
+      "max_abs": 2.574920654296875e-05,
+      "mean_abs": 2.804120640576002e-06,
+      "mask_agreement": 1.0,
+      "passed": true
+    },
+    {
+      "max_abs": 9.5367431640625e-06,
+      "mean_abs": 2.035678789980011e-06,
+      "mask_agreement": 1.0,
+      "passed": true
+    }
+  ],
+  "thresholds": {
+    "max_abs": 0.05,
+    "mean_abs": 0.005,
+    "mask_agreement": 0.995
+  },
+  "passed": true
+}

@@ -1,0 +1,522 @@
+[
+  {
+    "case": "old_cup_train",
+    "model": "S1",
+    "partial_region_fitting_only": true,
+    "not_independent_test": true,
+    "regions": [
+      {
+        "xyxy": [
+          210,
+          365,
+          330,
+          430
+        ],
+        "supervised_class": 1,
+        "fraction_matching_partial_label": 0.0
+      },
+      {
+        "xyxy": [
+          225,
+          180,
+          315,
+          265
+        ],
+        "supervised_class": 1,
+        "fraction_matching_partial_label": 0.8430065359477125
+      },
+      {
+        "xyxy": [
+          420,
+          15,
+          510,
+          60
+        ],
+        "supervised_class": 0,
+        "fraction_matching_partial_label": 1.0
+      },
+      {
+        "xyxy": [
+          420,
+          190,
+          520,
+          290
+        ],
+        "supervised_class": 0,
+        "fraction_matching_partial_label": 1.0
+      },
+      {
+        "xyxy": [
+          400,
+          60,
+          520,
+          110
+        ],
+        "supervised_class": 0,
+        "fraction_matching_partial_label": 0.9928333333333333
+      },
+      {
+        "xyxy": [
+          20,
+          160,
+          75,
+          300
+        ],
+        "supervised_class": 0,
+        "fraction_matching_partial_label": 1.0
+      },
+      {
+        "xyxy": [
+          370,
+          395,
+          410,
+          425
+        ],
+        "supervised_class": 0,
+        "fraction_matching_partial_label": 1.0
+      }
+    ]
+  },
+  {
+    "case": "filled_train",
+    "model": "S1",
+    "partial_region_fitting_only": true,
+    "not_independent_test": true,
+    "regions": [
+      {
+        "xyxy": [
+          280,
+          355,
+          375,
+          425
+        ],
+        "supervised_class": 1,
+        "fraction_matching_partial_label": 0.1875187969924812
+      },
+      {
+        "xyxy": [
+          280,
+          180,
+          380,
+          265
+        ],
+        "supervised_class": 1,
+        "fraction_matching_partial_label": 0.4447058823529412
+      },
+      {
+        "xyxy": [
+          25,
+          8,
+          165,
+          35
+        ],
+        "supervised_class": 0,
+        "fraction_matching_partial_label": 1.0
+      },
+      {
+        "xyxy": [
+          470,
+          180,
+          590,
+          260
+        ],
+        "supervised_class": 0,
+        "fraction_matching_partial_label": 0.9963541666666667
+      },
+      {
+        "xyxy": [
+          20,
+          360,
+          180,
+          430
+        ],
+        "supervised_class": 0,
+        "fraction_matching_partial_label": 1.0
+      },
+      {
+        "xyxy": [
+          10,
+          35,
+          150,
+          65
+        ],
+        "supervised_class": 0,
+        "fraction_matching_partial_label": 1.0
+      }
+    ]
+  },
+  {
+    "case": "window_train",
+    "model": "S1",
+    "partial_region_fitting_only": true,
+    "not_independent_test": true,
+    "regions": [
+      {
+        "xyxy": [
+          245,
+          170,
+          400,
+          230
+        ],
+        "supervised_class": 0,
+        "fraction_matching_partial_label": 1.0
+      },
+      {
+        "xyxy": [
+          297,
+          355,
+          315,
+          425
+        ],
+        "supervised_class": 0,
+        "fraction_matching_partial_label": 1.0
+      },
+      {
+        "xyxy": [
+          465,
+          345,
+          545,
+          405
+        ],
+        "supervised_class": 2,
+        "fraction_matching_partial_label": 1.0
+      },
+      {
+        "xyxy": [
+          160,
+          290,
+          260,
+          310
+        ],
+        "supervised_class": 0,
+        "fraction_matching_partial_label": 1.0
+      },
+      {
+        "xyxy": [
+          371,
+          447,
+          387,
+          465
+        ],
+        "supervised_class": 0,
+        "fraction_matching_partial_label": 0.0
+      }
+    ]
+  },
+  {
+    "case": "old375_same_clip_diagnostic",
+    "model": "S1",
+    "partial_region_fitting_only": true,
+    "not_independent_test": true,
+    "regions": [
+      {
+        "xyxy": [
+          210,
+          365,
+          330,
+          430
+        ],
+        "supervised_class": 1,
+        "fraction_matching_partial_label": 0.0
+      },
+      {
+        "xyxy": [
+          225,
+          180,
+          315,
+          265
+        ],
+        "supervised_class": 1,
+        "fraction_matching_partial_label": 0.9045751633986928
+      },
+      {
+        "xyxy": [
+          420,
+          15,
+          510,
+          60
+        ],
+        "supervised_class": 0,
+        "fraction_matching_partial_label": 1.0
+      }
+    ]
+  },
+  {
+    "case": "ceiling_angle_not_fitted",
+    "model": "S1",
+    "partial_region_fitting_only": true,
+    "not_independent_test": true,
+    "regions": [
+      {
+        "xyxy": [
+          290,
+          100,
+          490,
+          245
+        ],
+        "supervised_class": 0,
+        "fraction_matching_partial_label": 0.8982413793103449
+      }
+    ]
+  },
+  {
+    "case": "old_cup_train",
+    "model": "PARTIAL-CANDIDATE",
+    "partial_region_fitting_only": true,
+    "not_independent_test": true,
+    "regions": [
+      {
+        "xyxy": [
+          210,
+          365,
+          330,
+          430
+        ],
+        "supervised_class": 1,
+        "fraction_matching_partial_label": 0.9874358974358974
+      },
+      {
+        "xyxy": [
+          225,
+          180,
+          315,
+          265
+        ],
+        "supervised_class": 1,
+        "fraction_matching_partial_label": 1.0
+      },
+      {
+        "xyxy": [
+          420,
+          15,
+          510,
+          60
+        ],
+        "supervised_class": 0,
+        "fraction_matching_partial_label": 1.0
+      },
+      {
+        "xyxy": [
+          420,
+          190,
+          520,
+          290
+        ],
+        "supervised_class": 0,
+        "fraction_matching_partial_label": 1.0
+      },
+      {
+        "xyxy": [
+          400,
+          60,
+          520,
+          110
+        ],
+        "supervised_class": 0,
+        "fraction_matching_partial_label": 1.0
+      },
+      {
+        "xyxy": [
+          20,
+          160,
+          75,
+          300
+        ],
+        "supervised_class": 0,
+        "fraction_matching_partial_label": 1.0
+      },
+      {
+        "xyxy": [
+          370,
+          395,
+          410,
+          425
+        ],
+        "supervised_class": 0,
+        "fraction_matching_partial_label": 1.0
+      }
+    ]
+  },
+  {
+    "case": "filled_train",
+    "model": "PARTIAL-CANDIDATE",
+    "partial_region_fitting_only": true,
+    "not_independent_test": true,
+    "regions": [
+      {
+        "xyxy": [
+          280,
+          355,
+          375,
+          425
+        ],
+        "supervised_class": 1,
+        "fraction_matching_partial_label": 0.9993984962406015
+      },
+      {
+        "xyxy": [
+          280,
+          180,
+          380,
+          265
+        ],
+        "supervised_class": 1,
+        "fraction_matching_partial_label": 0.9927058823529412
+      },
+      {
+        "xyxy": [
+          25,
+          8,
+          165,
+          35
+        ],
+        "supervised_class": 0,
+        "fraction_matching_partial_label": 1.0
+      },
+      {
+        "xyxy": [
+          470,
+          180,
+          590,
+          260
+        ],
+        "supervised_class": 0,
+        "fraction_matching_partial_label": 0.99625
+      },
+      {
+        "xyxy": [
+          20,
+          360,
+          180,
+          430
+        ],
+        "supervised_class": 0,
+        "fraction_matching_partial_label": 1.0
+      },
+      {
+        "xyxy": [
+          10,
+          35,
+          150,
+          65
+        ],
+        "supervised_class": 0,
+        "fraction_matching_partial_label": 1.0
+      }
+    ]
+  },
+  {
+    "case": "window_train",
+    "model": "PARTIAL-CANDIDATE",
+    "partial_region_fitting_only": true,
+    "not_independent_test": true,
+    "regions": [
+      {
+        "xyxy": [
+          245,
+          170,
+          400,
+          230
+        ],
+        "supervised_class": 0,
+        "fraction_matching_partial_label": 1.0
+      },
+      {
+        "xyxy": [
+          297,
+          355,
+          315,
+          425
+        ],
+        "supervised_class": 0,
+        "fraction_matching_partial_label": 1.0
+      },
+      {
+        "xyxy": [
+          465,
+          345,
+          545,
+          405
+        ],
+        "supervised_class": 2,
+        "fraction_matching_partial_label": 1.0
+      },
+      {
+        "xyxy": [
+          160,
+          290,
+          260,
+          310
+        ],
+        "supervised_class": 0,
+        "fraction_matching_partial_label": 1.0
+      },
+      {
+        "xyxy": [
+          371,
+          447,
+          387,
+          465
+        ],
+        "supervised_class": 0,
+        "fraction_matching_partial_label": 1.0
+      }
+    ]
+  },
+  {
+    "case": "old375_same_clip_diagnostic",
+    "model": "PARTIAL-CANDIDATE",
+    "partial_region_fitting_only": true,
+    "not_independent_test": true,
+    "regions": [
+      {
+        "xyxy": [
+          210,
+          365,
+          330,
+          430
+        ],
+        "supervised_class": 1,
+        "fraction_matching_partial_label": 0.9841025641025641
+      },
+      {
+        "xyxy": [
+          225,
+          180,
+          315,
+          265
+        ],
+        "supervised_class": 1,
+        "fraction_matching_partial_label": 1.0
+      },
+      {
+        "xyxy": [
+          420,
+          15,
+          510,
+          60
+        ],
+        "supervised_class": 0,
+        "fraction_matching_partial_label": 1.0
+      }
+    ]
+  },
+  {
+    "case": "ceiling_angle_not_fitted",
+    "model": "PARTIAL-CANDIDATE",
+    "partial_region_fitting_only": true,
+    "not_independent_test": true,
+    "regions": [
+      {
+        "xyxy": [
+          290,
+          100,
+          490,
+          245
+        ],
+        "supervised_class": 0,
+        "fraction_matching_partial_label": 0.8658275862068966
+      }
+    ]
+  }
+]

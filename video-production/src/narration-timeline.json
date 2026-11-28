@@ -1,0 +1,1048 @@
+{
+  "fps": 30,
+  "totalFrames": 7437,
+  "voice": {
+    "name": "Katie - Audiobook & Documentary Narrator",
+    "id": "m4hBEimiy2ffkQ0hHMVD",
+    "model": "Eleven v4",
+    "stability": 0.5,
+    "similarity": 0.75,
+    "cloneStrength": 0,
+    "url": "https://elevenlabs.io/voices/m4hBEimiy2ffkQ0hHMVD"
+  },
+  "clips": [
+    {
+      "id": "01-opening",
+      "scene": 0,
+      "oldFrames": 240,
+      "cues": [
+        {
+          "en": "We are Team Ten.",
+          "cn": "我们是 TEAM 10。",
+          "from": 12,
+          "to": 59
+        },
+        {
+          "en": "Our project is lightweight transparent object segmentation\non Jetson Xavier NX.",
+          "cn": "我们的项目是在 Jetson Xavier NX 上\n实现轻量透明物体分割。",
+          "from": 59,
+          "to": 230
+        },
+        {
+          "en": "We identify transparent regions pixel by pixel\nand display their masks over the camera image.",
+          "cn": "我们逐像素识别透明区域，\n并将掩膜叠加到摄像头画面上。",
+          "from": 230,
+          "to": 440
+        }
+      ],
+      "from": 0,
+      "frames": 441,
+      "audioDelay": 12,
+      "audioDuration": 13.479188,
+      "audio": "narration/01-opening.wav",
+      "audioSlices": [
+        {
+          "from": 12,
+          "trimBefore": 0,
+          "trimAfter": 47
+        },
+        {
+          "from": 59,
+          "trimBefore": 47,
+          "trimAfter": 218
+        },
+        {
+          "from": 230,
+          "trimBefore": 218,
+          "trimAfter": 404
+        }
+      ],
+      "footageSegments": [],
+      "silences": [
+        {
+          "a": 1.39825,
+          "b": 1.759896,
+          "length": 0.361646
+        },
+        {
+          "a": 7.106438,
+          "b": 7.420958,
+          "length": 0.314521
+        }
+      ]
+    },
+    {
+      "id": "02-challenge",
+      "scene": 1,
+      "oldFrames": 120,
+      "cues": [
+        {
+          "en": "Transparent objects inherit background appearance,\nwhich makes their boundaries difficult to distinguish.",
+          "cn": "透明物体会继承背景外观，\n轮廓因而容易与周围环境混淆。",
+          "from": 12,
+          "to": 191
+        },
+        {
+          "en": "As the background changes, the task is to identify the visible object,\nrather than the texture seen through it.",
+          "cn": "当背景变化时，我们要识别可见物体本身，\n而不是透过物体看到的纹理。",
+          "from": 191,
+          "to": 428
+        }
+      ],
+      "from": 441,
+      "frames": 429,
+      "audioDelay": 12,
+      "audioDuration": 13.087354,
+      "audio": "narration/02-challenge.wav",
+      "audioSlices": [
+        {
+          "from": 12,
+          "trimBefore": 0,
+          "trimAfter": 179
+        },
+        {
+          "from": 191,
+          "trimBefore": 179,
+          "trimAfter": 393
+        }
+      ],
+      "footageSegments": [],
+      "silences": [
+        {
+          "a": 2.998125,
+          "b": 3.274896,
+          "length": 0.276771
+        },
+        {
+          "a": 5.800687,
+          "b": 6.161562,
+          "length": 0.360875
+        },
+        {
+          "a": 7.736125,
+          "b": 7.970187,
+          "length": 0.234062
+        },
+        {
+          "a": 10.687333,
+          "b": 10.956312,
+          "length": 0.268979
+        }
+      ]
+    },
+    {
+      "id": "03-features",
+      "scene": 2,
+      "oldFrames": 240,
+      "cues": [
+        {
+          "en": "Our student combines MobileNetV3-Large\nwith a lightweight multiscale decoder.",
+          "cn": "学生模型采用 MobileNetV3-Large，\n搭配轻量多尺度解码器。",
+          "from": 12,
+          "to": 177
+        },
+        {
+          "en": "Features from different scales are fused\nto predict a class for each pixel.",
+          "cn": "融合不同尺度的特征后，\n模型预测每个像素的类别。",
+          "from": 177,
+          "to": 341
+        }
+      ],
+      "from": 870,
+      "frames": 342,
+      "audioDelay": 12,
+      "audioDuration": 10.18775,
+      "audio": "narration/03-features.wav",
+      "audioSlices": [
+        {
+          "from": 12,
+          "trimBefore": 0,
+          "trimAfter": 165
+        },
+        {
+          "from": 177,
+          "trimBefore": 165,
+          "trimAfter": 306
+        }
+      ],
+      "footageSegments": [],
+      "silences": [
+        {
+          "a": 5.28075,
+          "b": 5.732,
+          "length": 0.45125
+        },
+        {
+          "a": 10.005625,
+          "b": 10.18775,
+          "length": 0.182125
+        }
+      ]
+    },
+    {
+      "id": "04-boundary",
+      "scene": 3,
+      "oldFrames": 240,
+      "cues": [
+        {
+          "en": "Boundary supervision guides the shared features\nto learn object contours.",
+          "cn": "边界辅助监督引导共享特征，\n额外学习物体轮廓。",
+          "from": 12,
+          "to": 151
+        },
+        {
+          "en": "The boundary head is removed after training,\nso it adds no inference branch.",
+          "cn": "边界头在训练结束后移除，\n不增加部署时的推理分支。",
+          "from": 151,
+          "to": 322
+        }
+      ],
+      "from": 1212,
+      "frames": 323,
+      "audioDelay": 12,
+      "audioDuration": 9.560813,
+      "audio": "narration/04-boundary.wav",
+      "audioSlices": [
+        {
+          "from": 12,
+          "trimBefore": 0,
+          "trimAfter": 139
+        },
+        {
+          "from": 151,
+          "trimBefore": 139,
+          "trimAfter": 287
+        }
+      ],
+      "footageSegments": [],
+      "silences": [
+        {
+          "a": 4.332583,
+          "b": 4.911271,
+          "length": 0.578688
+        },
+        {
+          "a": 9.363458,
+          "b": 9.560812,
+          "length": 0.197354
+        }
+      ]
+    },
+    {
+      "id": "05-distillation",
+      "scene": 4,
+      "oldFrames": 240,
+      "cues": [
+        {
+          "en": "We also test knowledge distillation,\nusing SegFormer-B2 to guide the student.",
+          "cn": "我们也测试知识蒸馏，\n用 SegFormer-B2 的输出指导学生。",
+          "from": 12,
+          "to": 179
+        },
+        {
+          "en": "The teacher guides training.\nOnly the lightweight student runs on the board.",
+          "cn": "教师参与训练，\n板端只运行轻量学生模型。",
+          "from": 179,
+          "to": 341
+        }
+      ],
+      "from": 1535,
+      "frames": 342,
+      "audioDelay": 12,
+      "audioDuration": 10.18775,
+      "audio": "narration/05-distillation.wav",
+      "audioSlices": [
+        {
+          "from": 12,
+          "trimBefore": 0,
+          "trimAfter": 167
+        },
+        {
+          "from": 179,
+          "trimBefore": 167,
+          "trimAfter": 306
+        }
+      ],
+      "footageSegments": [],
+      "silences": [
+        {
+          "a": 2.305792,
+          "b": 2.582479,
+          "length": 0.276687
+        },
+        {
+          "a": 5.360167,
+          "b": 5.793854,
+          "length": 0.433688
+        },
+        {
+          "a": 7.318708,
+          "b": 7.713417,
+          "length": 0.394708
+        },
+        {
+          "a": 9.987937,
+          "b": 10.18775,
+          "length": 0.199813
+        }
+      ]
+    },
+    {
+      "id": "06-data",
+      "scene": 5,
+      "oldFrames": 120,
+      "cues": [
+        {
+          "en": "We train on Trans10K, using separate training,\nvalidation and test splits.",
+          "cn": "我们使用 Trans10K，\n训练集与评估数据分别独立划分。",
+          "from": 12,
+          "to": 177
+        },
+        {
+          "en": "Each model is trained for twenty epochs with the same seed,\nso the training factors can be compared.",
+          "cn": "每个模型使用相同随机种子训练二十轮，\n以比较训练因素的影响。",
+          "from": 177,
+          "to": 380
+        }
+      ],
+      "from": 1877,
+      "frames": 381,
+      "audioDelay": 12,
+      "audioDuration": 11.46775,
+      "audio": "narration/06-data.wav",
+      "audioSlices": [
+        {
+          "from": 12,
+          "trimBefore": 0,
+          "trimAfter": 165
+        },
+        {
+          "from": 177,
+          "trimBefore": 165,
+          "trimAfter": 344
+        }
+      ],
+      "footageSegments": [],
+      "silences": [
+        {
+          "a": 1.850833,
+          "b": 2.156917,
+          "length": 0.306083
+        },
+        {
+          "a": 5.252583,
+          "b": 5.742938,
+          "length": 0.490354
+        },
+        {
+          "a": 8.962021,
+          "b": 9.257146,
+          "length": 0.295125
+        },
+        {
+          "a": 11.219729,
+          "b": 11.46775,
+          "length": 0.248021
+        }
+      ]
+    },
+    {
+      "id": "07-ablation",
+      "scene": 6,
+      "oldFrames": 540,
+      "cues": [
+        {
+          "en": "S0 is the student baseline.\nS1 adds boundary supervision.",
+          "cn": "S0 是基础学生模型，\nS1 加入边界监督。",
+          "from": 12,
+          "to": 172
+        },
+        {
+          "en": "S2 uses distillation alone.\nS3 combines it with boundary supervision.",
+          "cn": "S2 单独使用知识蒸馏，\nS3 结合蒸馏与边界监督。",
+          "from": 172,
+          "to": 350
+        },
+        {
+          "en": "S1 reaches 87.586% test mIoU,\na gain of about 0.108 percentage points over S0.",
+          "cn": "S1 的测试 mIoU 为 87.586%，\n比 S0 提高约 0.108 个百分点。",
+          "from": 350,
+          "to": 679
+        },
+        {
+          "en": "S3 scores slightly higher on the test set.\nValidation performance selects S1 for deployment.",
+          "cn": "S3 的测试得分略高，\n部署模型仍按验证集成绩选择 S1。",
+          "from": 679,
+          "to": 908
+        }
+      ],
+      "from": 2258,
+      "frames": 909,
+      "audioDelay": 12,
+      "audioDuration": 29.074292,
+      "audio": "narration/07-ablation.wav",
+      "audioSlices": [
+        {
+          "from": 12,
+          "trimBefore": 0,
+          "trimAfter": 160
+        },
+        {
+          "from": 172,
+          "trimBefore": 160,
+          "trimAfter": 338
+        },
+        {
+          "from": 350,
+          "trimBefore": 338,
+          "trimAfter": 667
+        },
+        {
+          "from": 679,
+          "trimBefore": 667,
+          "trimAfter": 872
+        }
+      ],
+      "footageSegments": [],
+      "silences": [
+        {
+          "a": 2.325333,
+          "b": 2.784229,
+          "length": 0.458896
+        },
+        {
+          "a": 5.100333,
+          "b": 5.582625,
+          "length": 0.482292
+        },
+        {
+          "a": 7.904375,
+          "b": 8.302521,
+          "length": 0.398146
+        },
+        {
+          "a": 11.015313,
+          "b": 11.522125,
+          "length": 0.506812
+        },
+        {
+          "a": 17.154937,
+          "b": 17.361812,
+          "length": 0.206875
+        },
+        {
+          "a": 22.036708,
+          "b": 22.462208,
+          "length": 0.4255
+        },
+        {
+          "a": 25.194417,
+          "b": 25.583708,
+          "length": 0.389292
+        },
+        {
+          "a": 28.892042,
+          "b": 29.074292,
+          "length": 0.18225
+        }
+      ]
+    },
+    {
+      "id": "08-deployment",
+      "scene": 7,
+      "oldFrames": 360,
+      "cues": [
+        {
+          "en": "S1 is exported through ONNX\nand runs on the board with TensorRT FP32.",
+          "cn": "S1 经 ONNX 导出，\n通过 TensorRT FP32 在板端运行。",
+          "from": 12,
+          "to": 231
+        },
+        {
+          "en": "A short live USB camera test with S1\nachieves about 13.62 processed frames per second.",
+          "cn": "S1 的短时 USB 摄像头测试，\n实际处理速度约为 13.62 帧每秒。",
+          "from": 231,
+          "to": 449
+        },
+        {
+          "en": "The mean GPU inference time is 15.60 milliseconds.\nThis measures the network, rather than the complete application.",
+          "cn": "平均 GPU 推理耗时为 15.60 毫秒，\n该数值衡量网络执行，而非完整应用。",
+          "from": 449,
+          "to": 731
+        }
+      ],
+      "from": 3167,
+      "frames": 732,
+      "audioDelay": 12,
+      "audioDuration": 23.170625,
+      "audio": "narration/08-deployment.wav",
+      "audioSlices": [
+        {
+          "from": 12,
+          "trimBefore": 0,
+          "trimAfter": 219
+        },
+        {
+          "from": 231,
+          "trimBefore": 219,
+          "trimAfter": 437
+        },
+        {
+          "from": 449,
+          "trimBefore": 437,
+          "trimAfter": 695
+        }
+      ],
+      "footageSegments": [],
+      "silences": [
+        {
+          "a": 3.157021,
+          "b": 3.347646,
+          "length": 0.190625
+        },
+        {
+          "a": 7.063562,
+          "b": 7.508854,
+          "length": 0.445292
+        },
+        {
+          "a": 14.358958,
+          "b": 14.767417,
+          "length": 0.408458
+        },
+        {
+          "a": 19.27475,
+          "b": 19.587104,
+          "length": 0.312354
+        },
+        {
+          "a": 19.587438,
+          "b": 19.771979,
+          "length": 0.184542
+        },
+        {
+          "a": 22.948396,
+          "b": 23.170625,
+          "length": 0.222229
+        }
+      ]
+    },
+    {
+      "id": "09-adaptation",
+      "scene": 8,
+      "oldFrames": 300,
+      "cues": [
+        {
+          "en": "We adapt S1 into V4 using a few partial labels\nto address missed cup regions and occlusion errors.",
+          "cn": "我们以少量局部标签将 S1 适配为 V4，\n探索杯身漏分与遮挡误报的修正。",
+          "from": 12,
+          "to": 227
+        },
+        {
+          "en": "V4 varies across new scenes.\nWe now show comparisons and on-board footage.",
+          "cn": "V4 在新场景中的表现仍有差异，\n下面展示同源对比与板端实拍。",
+          "from": 227,
+          "to": 426
+        }
+      ],
+      "from": 3899,
+      "frames": 427,
+      "audioDelay": 12,
+      "audioDuration": 13.008979,
+      "audio": "narration/09-adaptation.wav",
+      "audioSlices": [
+        {
+          "from": 12,
+          "trimBefore": 0,
+          "trimAfter": 215
+        },
+        {
+          "from": 227,
+          "trimBefore": 215,
+          "trimAfter": 390
+        }
+      ],
+      "footageSegments": [],
+      "silences": [
+        {
+          "a": 6.904229,
+          "b": 7.436437,
+          "length": 0.532208
+        },
+        {
+          "a": 9.7045,
+          "b": 10.091479,
+          "length": 0.386979
+        },
+        {
+          "a": 12.828625,
+          "b": 13.008979,
+          "length": 0.180354
+        }
+      ]
+    },
+    {
+      "id": "10-demo-comparison",
+      "sourceStart": 0,
+      "sourceEnd": 90,
+      "cues": [
+        {
+          "en": "The same recorded input, processed by S1 and V4.",
+          "cn": "原图、S1 与 V4 的同源对比。",
+          "from": 12,
+          "to": 171
+        }
+      ],
+      "from": 4326,
+      "frames": 172,
+      "audioDelay": 12,
+      "audioDuration": 4.519188,
+      "audio": "narration/10-demo-comparison.wav",
+      "audioSlices": [
+        {
+          "from": 12,
+          "trimBefore": 0,
+          "trimAfter": 136
+        }
+      ],
+      "footageSegments": [
+        {
+          "from": 0,
+          "frames": 172,
+          "sourceStart": 0,
+          "sourceEnd": 90,
+          "playbackRate": 0.5232558139534884,
+          "crop": [
+            0,
+            317,
+            1920,
+            478
+          ]
+        }
+      ],
+      "silences": [
+        {
+          "a": 4.319021,
+          "b": 4.519188,
+          "length": 0.200167
+        }
+      ]
+    },
+    {
+      "id": "11-demo-cup",
+      "sourceStart": 90,
+      "sourceEnd": 853,
+      "cues": [
+        {
+          "en": "This is the experimental V4 live view.\nInput is on the left and the overlay on the right.",
+          "cn": "这是 V4 实验版本的实时画面，\n左侧为原图，右侧为分割叠加。",
+          "from": 12,
+          "to": 287
+        },
+        {
+          "en": "Green indicates transparent things.\nWe move the cup to examine its boundary and background errors.",
+          "cn": "绿色表示透明物件，\n移动杯子以观察轮廓变化与背景误报。",
+          "from": 287,
+          "to": 574
+        },
+        {
+          "en": "The liquid-filled part belongs to the cup.\nThe hand and desk should remain background.",
+          "cn": "杯内液体区域也属于杯身，\n手部和桌面应保持为背景。",
+          "from": 574,
+          "to": 762
+        }
+      ],
+      "from": 4498,
+      "frames": 763,
+      "audioDelay": 12,
+      "audioDuration": 18.364083,
+      "audio": "narration/11-demo-cup.wav",
+      "audioSlices": [
+        {
+          "from": 12,
+          "trimBefore": 0,
+          "trimAfter": 187
+        },
+        {
+          "from": 287,
+          "trimBefore": 187,
+          "trimAfter": 386
+        },
+        {
+          "from": 574,
+          "trimBefore": 386,
+          "trimAfter": 551
+        }
+      ],
+      "footageSegments": [
+        {
+          "from": 0,
+          "frames": 763,
+          "sourceStart": 90,
+          "sourceEnd": 853,
+          "playbackRate": 1,
+          "crop": [
+            62,
+            198,
+            1794,
+            732
+          ]
+        }
+      ],
+      "silences": [
+        {
+          "a": 2.723625,
+          "b": 3.198125,
+          "length": 0.4745
+        },
+        {
+          "a": 6.0185,
+          "b": 6.473875,
+          "length": 0.455375
+        },
+        {
+          "a": 8.712417,
+          "b": 9.289146,
+          "length": 0.576729
+        },
+        {
+          "a": 12.669688,
+          "b": 13.096896,
+          "length": 0.427208
+        },
+        {
+          "a": 15.313771,
+          "b": 15.755,
+          "length": 0.441229
+        },
+        {
+          "a": 18.140583,
+          "b": 18.364083,
+          "length": 0.2235
+        }
+      ]
+    },
+    {
+      "id": "12-demo-occlusion",
+      "sourceStart": 853,
+      "sourceEnd": 1320,
+      "cues": [
+        {
+          "en": "The columns show input, S1 and V4.\nAn opaque card now occludes the cup.",
+          "cn": "三栏依次为原图、S1 和 V4，\n接着用不透明卡片遮挡杯子。",
+          "from": 90,
+          "to": 286
+        },
+        {
+          "en": "The target is the visible cup body.\nThe card in front should be background.",
+          "cn": "目标是可见杯身，\n前方的卡片应属于背景。",
+          "from": 286,
+          "to": 430
+        },
+        {
+          "en": "The two outputs are similar.\nGaps remain in the visible cup below the card.",
+          "cn": "两种输出较为接近，\n卡片下方的可见杯身仍存在缺口。",
+          "from": 430,
+          "to": 578
+        },
+        {
+          "en": "After the card is removed, the cup is visible again.",
+          "cn": "移开卡片后，杯身重新可见。",
+          "from": 578,
+          "to": 766
+        }
+      ],
+      "from": 5261,
+      "frames": 767,
+      "audioDelay": 90,
+      "audioDuration": 19.722458,
+      "audio": "narration/12-demo-occlusion.wav",
+      "audioSlices": [
+        {
+          "from": 90,
+          "trimBefore": 0,
+          "trimAfter": 196
+        },
+        {
+          "from": 286,
+          "trimBefore": 196,
+          "trimAfter": 340
+        },
+        {
+          "from": 430,
+          "trimBefore": 340,
+          "trimAfter": 488
+        },
+        {
+          "from": 578,
+          "trimBefore": 488,
+          "trimAfter": 592
+        }
+      ],
+      "footageSegments": [
+        {
+          "from": 0,
+          "frames": 150,
+          "sourceStart": 853,
+          "sourceEnd": 1003,
+          "playbackRate": 1,
+          "crop": [
+            0,
+            317,
+            1920,
+            478
+          ]
+        },
+        {
+          "from": 150,
+          "frames": 450,
+          "sourceStart": 1003,
+          "sourceEnd": 1153,
+          "playbackRate": 0.3333333333333333,
+          "crop": [
+            0,
+            317,
+            1920,
+            478
+          ]
+        },
+        {
+          "from": 600,
+          "frames": 167,
+          "sourceStart": 1153,
+          "sourceEnd": 1320,
+          "playbackRate": 1,
+          "crop": [
+            0,
+            317,
+            1920,
+            478
+          ]
+        }
+      ],
+      "silences": [
+        {
+          "a": 1.538458,
+          "b": 1.856771,
+          "length": 0.318312
+        },
+        {
+          "a": 3.539896,
+          "b": 3.966146,
+          "length": 0.42625
+        },
+        {
+          "a": 6.342437,
+          "b": 6.720708,
+          "length": 0.378271
+        },
+        {
+          "a": 8.847521,
+          "b": 9.2045,
+          "length": 0.356979
+        },
+        {
+          "a": 11.138063,
+          "b": 11.512937,
+          "length": 0.374875
+        },
+        {
+          "a": 13.004937,
+          "b": 13.315292,
+          "length": 0.310354
+        },
+        {
+          "a": 16.090729,
+          "b": 16.457229,
+          "length": 0.3665
+        },
+        {
+          "a": 17.940604,
+          "b": 18.156396,
+          "length": 0.215792
+        },
+        {
+          "a": 19.556333,
+          "b": 19.722458,
+          "length": 0.166125
+        }
+      ]
+    },
+    {
+      "id": "13-demo-window",
+      "sourceStart": 1320,
+      "sourceEnd": 2328,
+      "cues": [
+        {
+          "en": "Windows belong to the transparent stuff class.\nTheir predicted regions are shown in orange.",
+          "cn": "窗户对应透明设施类别，\n预测区域以橙色显示。",
+          "from": 12,
+          "to": 318
+        },
+        {
+          "en": "Opaque objects in front of the glass\nshould be excluded from its mask.",
+          "cn": "玻璃前的不透明物体，\n不应被并入玻璃区域。",
+          "from": 318,
+          "to": 580
+        },
+        {
+          "en": "Boundary errors remain near the curtain\nand around thin window frames.",
+          "cn": "窗帘附近与细窗框处，\n仍能观察到边界误差。",
+          "from": 580,
+          "to": 846
+        },
+        {
+          "en": "Objects seen through a window differ\nfrom opaque objects placed in front of it.",
+          "cn": "透过窗户看到的物体，\n与遮在玻璃前的物体需要区分。",
+          "from": 846,
+          "to": 1007
+        }
+      ],
+      "from": 6028,
+      "frames": 1008,
+      "audioDelay": 12,
+      "audioDuration": 19.226125,
+      "audio": "narration/13-demo-window.wav",
+      "audioSlices": [
+        {
+          "from": 12,
+          "trimBefore": 0,
+          "trimAfter": 174
+        },
+        {
+          "from": 318,
+          "trimBefore": 174,
+          "trimAfter": 305
+        },
+        {
+          "from": 580,
+          "trimBefore": 305,
+          "trimAfter": 439
+        },
+        {
+          "from": 846,
+          "trimBefore": 439,
+          "trimAfter": 577
+        }
+      ],
+      "footageSegments": [
+        {
+          "from": 0,
+          "frames": 197,
+          "sourceStart": 1320,
+          "sourceEnd": 1517,
+          "playbackRate": 1,
+          "crop": [
+            0,
+            317,
+            1920,
+            478
+          ]
+        },
+        {
+          "from": 197,
+          "frames": 811,
+          "sourceStart": 1517,
+          "sourceEnd": 2328,
+          "playbackRate": 1,
+          "crop": [
+            62,
+            198,
+            1794,
+            732
+          ]
+        }
+      ],
+      "silences": [
+        {
+          "a": 2.748875,
+          "b": 3.180063,
+          "length": 0.431188
+        },
+        {
+          "a": 5.556542,
+          "b": 6.062042,
+          "length": 0.5055
+        },
+        {
+          "a": 9.947667,
+          "b": 10.409771,
+          "length": 0.462104
+        },
+        {
+          "a": 14.399729,
+          "b": 14.853729,
+          "length": 0.454
+        }
+      ]
+    },
+    {
+      "id": "14-demo-hardware",
+      "sourceStart": 2328,
+      "sourceEnd": 2729,
+      "cues": [
+        {
+          "en": "This is the Xavier NX used in the project.\nThe camera connects through USB.",
+          "cn": "这是项目实际使用的 Xavier NX，\n摄像头通过 USB 接入。",
+          "from": 12,
+          "to": 209
+        },
+        {
+          "en": "Inference and overlay display run on the board,\ncompleting the working segmentation system.",
+          "cn": "推理与叠加显示在板端完成，\n形成可运行的透明物体分割系统。",
+          "from": 209,
+          "to": 400
+        }
+      ],
+      "from": 7036,
+      "frames": 401,
+      "audioDelay": 12,
+      "audioDuration": 11.075917,
+      "audio": "narration/14-demo-hardware.wav",
+      "audioSlices": [
+        {
+          "from": 12,
+          "trimBefore": 0,
+          "trimAfter": 165
+        },
+        {
+          "from": 209,
+          "trimBefore": 165,
+          "trimAfter": 332
+        }
+      ],
+      "footageSegments": [
+        {
+          "from": 0,
+          "frames": 401,
+          "sourceStart": 2328,
+          "sourceEnd": 2729,
+          "playbackRate": 1,
+          "crop": [
+            657,
+            0,
+            606,
+            1080
+          ]
+        }
+      ],
+      "silences": [
+        {
+          "a": 2.787583,
+          "b": 3.145312,
+          "length": 0.357729
+        },
+        {
+          "a": 5.289813,
+          "b": 5.699979,
+          "length": 0.410167
+        },
+        {
+          "a": 8.380854,
+          "b": 8.625187,
+          "length": 0.244333
+        }
+      ]
+    }
+  ]
+}

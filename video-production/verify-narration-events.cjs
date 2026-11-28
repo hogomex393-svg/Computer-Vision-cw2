@@ -1,0 +1,4 @@
+const path=require('path');
+const {selectComposition,renderStill,openBrowser}=require('@remotion/renderer');
+const t=require('./src/narration-timeline.json');
+(async()=>{const serveUrl=path.resolve('qa/narration/bundle');const browser=await openBrowser('chrome',{browserExecutable:'C:/Program Files/Google/Chrome/Application/chrome.exe',logLevel:'error'});try{const composition=await selectComposition({serveUrl,id:'Team10KatieNarrated',puppeteerInstance:browser,logLevel:'error'});for(const [id,sec] of [['12-demo-occlusion',10],['12-demo-occlusion',17],['12-demo-occlusion',23],['13-demo-window',3],['13-demo-window',15]]){const c=t.clips.find(c=>c.id===id);await renderStill({serveUrl,composition,frame:c.from+Math.round(sec*30),output:path.resolve('qa/narration/event-'+id+'-'+sec+'.png'),imageFormat:'png',puppeteerInstance:browser,logLevel:'error'});console.log(id,sec)}}finally{await browser.close({silent:true})}})().catch(e=>{console.error(e);process.exitCode=1});

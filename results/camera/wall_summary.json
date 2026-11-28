@@ -1,0 +1,16 @@
+[
+  {
+    "model": "S1",
+    "frames": 120,
+    "foreground_fraction_mean": 0.21281727430555553,
+    "p95": 0.2182001953125,
+    "interpretation": "coverage; false positive only if visually confirmed opaque scene"
+  },
+  {
+    "model": "V4",
+    "frames": 120,
+    "foreground_fraction_mean": 0.2039501681857639,
+    "p95": 0.21011995442708334,
+    "interpretation": "coverage; false positive only if visually confirmed opaque scene"
+  }
+]

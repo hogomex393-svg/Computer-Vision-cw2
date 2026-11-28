@@ -1,0 +1,50 @@
+[
+  {
+    "case": "object",
+    "model": "S1",
+    "frames": 120,
+    "foreground_fraction_mean": 0.13469205729166667,
+    "foreground_fraction_p95": 0.14679394531249998,
+    "not_general_accuracy": true
+  },
+  {
+    "case": "object",
+    "model": "V4",
+    "frames": 120,
+    "foreground_fraction_mean": 0.1339162868923611,
+    "foreground_fraction_p95": 0.14524983723958335,
+    "not_general_accuracy": true
+  },
+  {
+    "case": "occlusion",
+    "model": "S1",
+    "frames": 120,
+    "foreground_fraction_mean": 0.11445760091145833,
+    "foreground_fraction_p95": 0.13429720052083333,
+    "not_general_accuracy": true
+  },
+  {
+    "case": "occlusion",
+    "model": "V4",
+    "frames": 120,
+    "foreground_fraction_mean": 0.10071655273437499,
+    "foreground_fraction_p95": 0.1162119140625,
+    "not_general_accuracy": true
+  },
+  {
+    "case": "negative",
+    "model": "S1",
+    "frames": 120,
+    "foreground_fraction_mean": 0.07157956271701389,
+    "foreground_fraction_p95": 0.14881803385416664,
+    "not_general_accuracy": true
+  },
+  {
+    "case": "negative",
+    "model": "V4",
+    "frames": 120,
+    "foreground_fraction_mean": 0.06806252712673612,
+    "foreground_fraction_p95": 0.14469694010416664,
+    "not_general_accuracy": true
+  }
+]

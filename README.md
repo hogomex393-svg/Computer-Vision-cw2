@@ -1,67 +1,84 @@
-<!-- ACTUAL_DELIVERY_BEGIN -->
-## 已完成主机训练、测试与模型交付
+# Team 10 · Lightweight Transparent Object Segmentation
 
-五个模型各 20 轮；20 组完整测试；正式 ONNX 数值对齐；真实模型回放与报告；独立远端 CPU 回归 29 项通过。Nano 实机验证与现场录制待组员完成。
+We segment transparent regions pixel by pixel and display their masks over a USB camera image. The working system runs locally on a **Jetson Xavier NX 16GB** using **TensorRT FP32**. Cups are shown in green; glass installations such as windows are shown in orange.
 
-当前模型包：[cw2_models_bf16_v2.zip](https://github.com/hogomex393-svg/Computer-Vision-cw2/releases/tag/untagged-249e98c24b10a87ef648)，约 228 MB，需要仓库协作者账号登录，保持 Release 为草稿。已完整下载核对 SHA256，并验证匿名访问拒绝。模型包源码版本 `34530d7915c3691b606653d6158a23111fe45248`。
+**Start here:** [complete submission ZIP](https://github.com/hogomex393-svg/Computer-Vision-cw2/releases/download/team10-submission-2026-11-28/Team10_sourcecode.zip), [demonstration video](media/Team10_demo.mp4), [five-minute live script](presentation/Team10_Live_Demo_Script.docx). [中文说明](README_zh.md).
 
-部署模型 S1 按验证集选定，干净测试 mIoU 87.5862%；基线 S0 为 87.4782%。改进幅度小，全部消融、失败案例和局限已保留。详见 [交接与下载](docs/HANDOFF.md)、[实际结果](results/final/RESULTS.md)、[报告](docs/REPORT_DRAFT.md) 和 [最终复核](results/final/FINAL_REVIEW.json)。
-<!-- ACTUAL_DELIVERY_END -->
+The complete source ZIP contains the code, S1/V4 runtime models and narration assets. The final film is a separate submission file. A Git clone contains the source and final film; download and extract the [runtime models ZIP](https://github.com/hogomex393-svg/Computer-Vision-cw2/releases/download/team10-submission-2026-11-28/Team10_runtime_models.zip) into the repository root before inference.
 
-# Transparent segmentation for Jetson Nano
+![Project cover](media/cover.png)
 
-RGB semantic segmentation of background, transparent things and transparent stuff. The deployment student is MobileNetV3-Large with a lightweight multiscale decoder. Training experiments add boundary supervision and SegFormer-B2 probability distillation independently. Known techniques are combined and evaluated for edge deployment; this is not a claim of a novel architecture.
+## Try the model on a computer
 
-**Current measured status is maintained in [docs/PROGRESS.md](docs/PROGRESS.md).** Synthetic smoke results are not public-dataset accuracy. Nano code and host tests do not constitute physical Nano validation. The completed formal results are in results/final; physical Nano metrics remain pending.
-
-## Fast CPU verification
-
-Use Python 3.13 in an isolated environment. The tested training GPU pair is PyTorch 2.6.0 and torchvision 0.21.0 with CUDA 12.4. CPU wheels are provided separately.
+Use the tested host Python 3.13 environment. The pinned CPU dependencies are separate from the Jetson environment.
 
 ```bash
-git clone --branch codex/transparent-segmentation https://github.com/hogomex393-svg/Computer-Vision-cw2.git
-cd Computer-Vision-cw2
 python -m venv .venv
-# Activate .venv using your shell, or invoke its Python directly.
+# Activate .venv, then run:
 python -m pip install -r requirements-cpu.txt
-python -m pytest tests.py -q --basetemp artifacts/tests
-python project.py synthetic --root data/smoke
-python project.py audit --root data/smoke --out data/smoke_manifests --encoding indexed --synthetic
-python project.py train --config configs/smoke.json --root data/smoke --manifests data/smoke_manifests --out runs/smoke --device cpu
-python project.py export --checkpoint runs/smoke/best.pt --out artifacts/student_smoke.onnx --smoke
-python project.py demo --model artifacts/student_smoke.onnx --source data/smoke/test/images --out artifacts/smoke_demo --smoke
+python project.py demo --model models/S1_384.onnx --source demo/images --out artifacts/cpu_preview
 ```
 
-On this user's computer, virtual environments and caches are on F: rather than the repository. The commands are portable; replace .venv with your chosen location. Headless inference is the default; --show enables OpenCV windows.
+The output is written to `artifacts/cpu_preview`. Add `--show` for an OpenCV window. For V4 replace the model path with `adaptation/partial-occlusion-region-v4/S1_occlusion_region_v4_384.onnx`.
 
-## Real data and experiments
+## Run the camera on Xavier NX
 
-Download Trans10K v1 only from the [author's project page](https://xieenze.github.io/projects/TransLAB/TransLAB.html), or run `download_data.py --root YOUR_DATA_ROOT`. It downloads approximately 8.8 GB, validates ZIP magic/CRC and writes SHA256 receipts. Login/permission responses fail clearly. Do not point this command at unrelated directories.
+Use the board's existing Python with TensorRT, PyCUDA and OpenCV. Build and numerically check an engine on that same board:
 
 ```bash
-python -m pip install -r requirements.txt
-python download_data.py --root data/Trans10K
-python project.py audit --root data/Trans10K --out data/manifests --encoding trans10k_v1 --geometry-overrides configs/trans10k_v1_geometry.json
-python project.py prepare-splits --audit data/manifests --out data/clean_manifests
-python project.py cache --root data/Trans10K --manifest data/clean_manifests/train.json --out data/train_cache384 --size 384
-python project.py cache --root data/Trans10K --manifest data/clean_manifests/validation.json --out data/val_cache384 --size 384
-python project.py cache --root data/Trans10K --manifest data/clean_manifests/test.json --out data/test_cache384 --size 384 --conditions clean brightness blur jpeg
-python project.py pipeline --root data/Trans10K --manifests data/clean_manifests --cache data/train_cache384 --validation-cache data/val_cache384 --test-cache data/test_cache384 --out runs/final --device cuda --calibrate
-python report.py --runs runs/final --out results
+bash deployment/build_jetson.sh s1
+bash deployment/run_live.sh s1
 ```
 
-The initial strict audit intentionally fails on the documented official cross-split duplicates. Only after checking that no other errors remain, prepare-splits creates the verified 4990/999/4428 leak-free-v1 protocol while preserving all 4428 test images. See DATA_AUDIT.md.
+Use `v4` instead of `s1` for the experimental camera-adapted model. Close one camera window before opening another. [Board setup and laptop viewer](docs/XAVIER_NX.md) explains the environment and the optional browser interface.
 
-The official raw white mask value is transparent stuff, **not ignore**. See [protocol](docs/EXPERIMENTS.md) and the SHA-bound [training geometry corrections](docs/DATA_AUDIT.md). Public images, pretrained weights and trained binaries are excluded from ordinary Git commits. Official initializations are [Torchvision MobileNetV3 V2](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.mobilenet_v3_large.html) and [NVIDIA SegFormer B2](https://huggingface.co/nvidia/segformer-b2-finetuned-ade-512-512). Their caches can be set with TORCH_HOME and HF_HOME before training.
+## What changed in the model
 
-Trained artifact availability, hashes and group access are recorded in [handoff](docs/HANDOFF.md). If no downloadable trained model is listed there, use smoke only to verify functionality or execute the full real-data pipeline; do not portray random/general pretrained weights as a trained transparent-object model.
+The student combines MobileNetV3-Large with a lightweight multiscale decoder. We study a training-only boundary loss and output distillation from SegFormer-B2. S0–S3 form the controlled ablation. V4 is a separate partial-label adaptation for real camera scenes.
 
-## Project entry points
+| Version | Meaning | Test mIoU |
+|---|---|---:|
+| S0 | Student baseline | 87.478% |
+| S1 | Boundary supervision | 87.586% |
+| S2 | Distillation | 87.474% |
+| S3 | Boundary supervision and distillation | 87.689% |
 
-- `project.py`: audit/cache/train/evaluate/export/demo/compare/pipeline/environment.
-- `download_data.py`: official source-aware ZIP download and validation.
-- `nano.py`: target environment, engine build, TensorRT runtime, sustained benchmark and size/precision matrix.
-- `report.py`: evidence-driven result summaries and plots.
-- `tests.py`: data geometry, ignore labels, numerical metrics, loss degeneracy, gradients, resume, export and runtime regression.
+S1 was selected using validation results. In a short S1 camera test the full application processed **13.62 FPS**; mean GPU inference was **15.60 ms**. V4 is demonstrated as a scene-adaptation candidate, with remaining background and occlusion errors. [Experiment details and measured outcomes](docs/RESULTS_SUMMARY.md).
 
-Read [QUICKSTART](docs/QUICKSTART.md), [JETSON](docs/JETSON.md), [VALIDATION](docs/VALIDATION.md), [REPORT_DRAFT](docs/REPORT_DRAFT.md) and [DEMO_SCRIPT](docs/DEMO_SCRIPT.md). The attached execution requirements are preserved in docs/TASK_BRIEF.md.
+## Where the code is
+
+| Location | Purpose |
+|---|---|
+| `models.py`, `learning.py`, `data.py` | Model definition and training |
+| `project.py`, `configs/` | Audit, training and evaluation commands |
+| `runtime.py`, `nano.py` | Shared preprocessing and TensorRT execution |
+| `deployment/` | USB camera application and portable launchers |
+| `adaptation/` | Partial labels, V4 fitting and diagnostic utilities |
+| `frontend/` | Optional laptop browser viewer |
+| `results/final/`, `results/jetson/` | Saved experiment and hardware evidence |
+| `video-production/` | Remotion code with bilingual narration timing |
+| `media/`, `presentation/` | Final film and live speaking script |
+
+For full training see [host reproduction](docs/TRAINING_GUIDE.md). The public dataset is [Trans10K v1](https://xieenze.github.io/projects/TransLAB/TransLAB.html); the dataset and installed environments are not bundled.
+
+## Rebuild the narrated film
+
+For video rendering, download [the recorded input](https://github.com/hogomex393-svg/Computer-Vision-cw2/releases/download/team10-submission-2026-11-28/Team10_recorded_input.mp4) and save it as `video-production/public/demo_video.mp4`.
+
+```bash
+cd video-production
+npm ci
+npm run render
+```
+
+The renderer was used on Windows with Chrome and Node 24. Adjust the browser path in `render-narrated.cjs` on another system. English narration uses the selected Katie voice; English captions appear above Chinese captions. The final film is approximately 4 minutes 8 seconds. [On-site demonstration sequence](docs/LIVE_DEMO.md).
+
+## Team
+
+| Member | Contribution | Main work |
+|---|---:|---|
+| Zhou Yuxi | 33.3% | Physical deployment and system demonstration |
+| Chen Yuxi | 33.3% | Physical deployment and camera evaluation |
+| Zhou Siyu | 33.3% | Model testing and adjustment |
+
+Contributions are equal; the percentages are displayed to one decimal place. Earlier planning documents are retained for traceability; this README and the Xavier NX instructions describe the final submission.

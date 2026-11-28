@@ -1,0 +1,40 @@
+{
+  "file": "F:\\计算机视觉\\cw2\\remotion-video\\output\\TEAM10_Katie_Narrated_White.mp4",
+  "bytes": 58790636,
+  "sha256": "09b3e179fa5e02ed0ca68d77d1aba5d8b27af19c4092628f2bfb12e6cf9fd9bc",
+  "video": {
+    "codec": "h264",
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "frames": 7437,
+    "duration": 247.9
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": "48000",
+    "channels": 2,
+    "duration": 247.915,
+    "expectedNarrationEnd": 247.06666666666666,
+    "peakDb": -4.471857774565158,
+    "meanDb": -22.140010613311393,
+    "clippedSamples": 0
+  },
+  "voice": {
+    "name": "Katie - Audiobook & Documentary Narrator",
+    "id": "m4hBEimiy2ffkQ0hHMVD",
+    "model": "Eleven v4",
+    "stability": 0.5,
+    "similarity": 0.75,
+    "cloneStrength": 0,
+    "url": "https://elevenlabs.io/voices/m4hBEimiy2ffkQ0hHMVD"
+  },
+  "fullDecode": "passed",
+  "openingSeconds": 14.7,
+  "challengeSeconds": 14.3,
+  "alignment": {
+    "s1v4X": 1330,
+    "cupCenterX": 1330,
+    "occlusionCaptionX": 1330
+  }
+}

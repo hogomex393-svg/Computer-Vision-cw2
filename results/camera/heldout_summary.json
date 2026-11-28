@@ -1,0 +1,31 @@
+{
+  "host_date": "2026-11-20",
+  "board_usb_serial": "1420222055053",
+  "models": [
+    "S1 FP32",
+    "V4 FP32"
+  ],
+  "new_clips": 4,
+  "raw_frames": 480,
+  "source": "new recordings not used for yesterday adaptation",
+  "parameters_changed_during_test": false,
+  "candidate_promoted": false,
+  "main_result": "/home/zs2yx/cw2/nx_results/heldout-eval-20261120-4b3a2d",
+  "wall_result": "/home/zs2yx/cw2/nx_results/heldout-wall-eval-20261120-259548",
+  "opaque_wall_roi_xyxy": [
+    490,
+    270,
+    610,
+    390
+  ],
+  "S1_wall_patch_foreground_fraction": 0.9999826388888889,
+  "V4_wall_patch_foreground_fraction": 1.0,
+  "metric_scope": "visually confirmed opaque wall patch only; no whole-image IoU or general accuracy",
+  "object_observation": "Both cover most visible cup body; no clear V4 advantage",
+  "negative_scene_caveat": "Frames contain TV/cabinet glass; whole-frame foreground coverage is not all false positive",
+  "performance_benchmark_validated": false,
+  "clock_warning": "Board clock 2000, host date and relative timestamps used",
+  "board_archive": "/home/zs2yx/cw2/nx_results/heldout-complete-20261120.zip",
+  "archive_expected_bytes": 144099568,
+  "archive_expected_sha256": "bc87fd763eff019c2853f5f7299453962f69e3b26cc3f9c8c86696c80704bc20"
+}

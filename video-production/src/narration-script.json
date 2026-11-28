@@ -1,0 +1,260 @@
+[
+  {
+    "id": "01-opening",
+    "scene": 0,
+    "oldFrames": 240,
+    "cues": [
+      {
+        "en": "We are Team Ten.",
+        "cn": "我们是 TEAM 10。"
+      },
+      {
+        "en": "Our project is lightweight transparent object segmentation\non Jetson Xavier NX.",
+        "cn": "我们的项目是在 Jetson Xavier NX 上\n实现轻量透明物体分割。"
+      },
+      {
+        "en": "We identify transparent regions pixel by pixel\nand display their masks over the camera image.",
+        "cn": "我们逐像素识别透明区域，\n并将掩膜叠加到摄像头画面上。"
+      }
+    ]
+  },
+  {
+    "id": "02-challenge",
+    "scene": 1,
+    "oldFrames": 120,
+    "cues": [
+      {
+        "en": "Transparent objects inherit background appearance,\nwhich makes their boundaries difficult to distinguish.",
+        "cn": "透明物体会继承背景外观，\n轮廓因而容易与周围环境混淆。"
+      },
+      {
+        "en": "As the background changes, the task is to identify the visible object,\nrather than the texture seen through it.",
+        "cn": "当背景变化时，我们要识别可见物体本身，\n而不是透过物体看到的纹理。"
+      }
+    ]
+  },
+  {
+    "id": "03-features",
+    "scene": 2,
+    "oldFrames": 240,
+    "cues": [
+      {
+        "en": "Our student combines MobileNetV3-Large\nwith a lightweight multiscale decoder.",
+        "spoken": "Our student combines MobileNet version three Large with a lightweight multiscale decoder.",
+        "cn": "学生模型采用 MobileNetV3-Large，\n搭配轻量多尺度解码器。"
+      },
+      {
+        "en": "Features from different scales are fused\nto predict a class for each pixel.",
+        "cn": "融合不同尺度的特征后，\n模型预测每个像素的类别。"
+      }
+    ]
+  },
+  {
+    "id": "04-boundary",
+    "scene": 3,
+    "oldFrames": 240,
+    "cues": [
+      {
+        "en": "Boundary supervision guides the shared features\nto learn object contours.",
+        "cn": "边界辅助监督引导共享特征，\n额外学习物体轮廓。"
+      },
+      {
+        "en": "The boundary head is removed after training,\nso it adds no inference branch.",
+        "cn": "边界头在训练结束后移除，\n不增加部署时的推理分支。"
+      }
+    ]
+  },
+  {
+    "id": "05-distillation",
+    "scene": 4,
+    "oldFrames": 240,
+    "cues": [
+      {
+        "en": "We also test knowledge distillation,\nusing SegFormer-B2 to guide the student.",
+        "spoken": "We also test knowledge distillation, using SegFormer B two to guide the student.",
+        "cn": "我们也测试知识蒸馏，\n用 SegFormer-B2 的输出指导学生。"
+      },
+      {
+        "en": "The teacher guides training.\nOnly the lightweight student runs on the board.",
+        "cn": "教师参与训练，\n板端只运行轻量学生模型。"
+      }
+    ]
+  },
+  {
+    "id": "06-data",
+    "scene": 5,
+    "oldFrames": 120,
+    "cues": [
+      {
+        "en": "We train on Trans10K, using separate training,\nvalidation and test splits.",
+        "spoken": "We train on Trans ten K, using separate training, validation and test splits.",
+        "cn": "我们使用 Trans10K，\n训练集与评估数据分别独立划分。"
+      },
+      {
+        "en": "Each model is trained for twenty epochs with the same seed,\nso the training factors can be compared.",
+        "cn": "每个模型使用相同随机种子训练二十轮，\n以比较训练因素的影响。"
+      }
+    ]
+  },
+  {
+    "id": "07-ablation",
+    "scene": 6,
+    "oldFrames": 540,
+    "cues": [
+      {
+        "en": "S0 is the student baseline.\nS1 adds boundary supervision.",
+        "spoken": "S zero is the student baseline. S one adds boundary supervision.",
+        "cn": "S0 是基础学生模型，\nS1 加入边界监督。"
+      },
+      {
+        "en": "S2 uses distillation alone.\nS3 combines it with boundary supervision.",
+        "spoken": "S two uses distillation alone. S three combines it with boundary supervision.",
+        "cn": "S2 单独使用知识蒸馏，\nS3 结合蒸馏与边界监督。"
+      },
+      {
+        "en": "S1 reaches 87.586% test mIoU,\na gain of about 0.108 percentage points over S0.",
+        "spoken": "S one reaches eighty-seven point five eight six percent test mean intersection over union, a gain of about zero point one zero eight percentage points over S zero.",
+        "cn": "S1 的测试 mIoU 为 87.586%，\n比 S0 提高约 0.108 个百分点。"
+      },
+      {
+        "en": "S3 scores slightly higher on the test set.\nValidation performance selects S1 for deployment.",
+        "spoken": "S three scores slightly higher on the test set. Validation performance selects S one for deployment.",
+        "cn": "S3 的测试得分略高，\n部署模型仍按验证集成绩选择 S1。"
+      }
+    ]
+  },
+  {
+    "id": "08-deployment",
+    "scene": 7,
+    "oldFrames": 360,
+    "cues": [
+      {
+        "en": "S1 is exported through ONNX\nand runs on the board with TensorRT FP32.",
+        "spoken": "S one is exported through ONNX and runs on the board with Tensor R T, F P thirty-two.",
+        "cn": "S1 经 ONNX 导出，\n通过 TensorRT FP32 在板端运行。"
+      },
+      {
+        "en": "A short live USB camera test with S1\nachieves about 13.62 processed frames per second.",
+        "spoken": "A short live U S B camera test with S one achieves about thirteen point six two processed frames per second.",
+        "cn": "S1 的短时 USB 摄像头测试，\n实际处理速度约为 13.62 帧每秒。"
+      },
+      {
+        "en": "The mean GPU inference time is 15.60 milliseconds.\nThis measures the network, rather than the complete application.",
+        "spoken": "The mean G P U inference time is fifteen point six zero milliseconds. This measures the network, rather than the complete application.",
+        "cn": "平均 GPU 推理耗时为 15.60 毫秒，\n该数值衡量网络执行，而非完整应用。"
+      }
+    ]
+  },
+  {
+    "id": "09-adaptation",
+    "scene": 8,
+    "oldFrames": 300,
+    "cues": [
+      {
+        "en": "We adapt S1 into V4 using a few partial labels\nto address missed cup regions and occlusion errors.",
+        "spoken": "We adapt S one into V four using a few partial labels to address missed cup regions and occlusion errors.",
+        "cn": "我们以少量局部标签将 S1 适配为 V4，\n探索杯身漏分与遮挡误报的修正。"
+      },
+      {
+        "en": "V4 varies across new scenes.\nWe now show comparisons and on-board footage.",
+        "spoken": "V four varies across new scenes. We now show comparisons and on-board footage.",
+        "cn": "V4 在新场景中的表现仍有差异，\n下面展示同源对比与板端实拍。"
+      }
+    ]
+  },
+  {
+    "id": "10-demo-comparison",
+    "sourceStart": 0,
+    "sourceEnd": 90,
+    "cues": [
+      {
+        "en": "The same recorded input, processed by S1 and V4.",
+        "spoken": "The same recorded input, processed by S one and V four.",
+        "cn": "原图、S1 与 V4 的同源对比。"
+      }
+    ]
+  },
+  {
+    "id": "11-demo-cup",
+    "sourceStart": 90,
+    "sourceEnd": 853,
+    "cues": [
+      {
+        "en": "This is the experimental V4 live view.\nInput is on the left and the overlay on the right.",
+        "spoken": "This is the experimental V four live view. Input is on the left and the overlay on the right.",
+        "cn": "这是 V4 实验版本的实时画面，\n左侧为原图，右侧为分割叠加。"
+      },
+      {
+        "en": "Green indicates transparent things.\nWe move the cup to examine its boundary and background errors.",
+        "cn": "绿色表示透明物件，\n移动杯子以观察轮廓变化与背景误报。"
+      },
+      {
+        "en": "The liquid-filled part belongs to the cup.\nThe hand and desk should remain background.",
+        "cn": "杯内液体区域也属于杯身，\n手部和桌面应保持为背景。"
+      }
+    ]
+  },
+  {
+    "id": "12-demo-occlusion",
+    "sourceStart": 853,
+    "sourceEnd": 1320,
+    "cues": [
+      {
+        "en": "The columns show input, S1 and V4.\nAn opaque card now occludes the cup.",
+        "spoken": "The columns show input, S one and V four. An opaque card now occludes the cup.",
+        "cn": "三栏依次为原图、S1 和 V4，\n接着用不透明卡片遮挡杯子。"
+      },
+      {
+        "en": "The target is the visible cup body.\nThe card in front should be background.",
+        "cn": "目标是可见杯身，\n前方的卡片应属于背景。"
+      },
+      {
+        "en": "The two outputs are similar.\nGaps remain in the visible cup below the card.",
+        "cn": "两种输出较为接近，\n卡片下方的可见杯身仍存在缺口。"
+      },
+      {
+        "en": "After the card is removed, the cup is visible again.",
+        "cn": "移开卡片后，杯身重新可见。"
+      }
+    ]
+  },
+  {
+    "id": "13-demo-window",
+    "sourceStart": 1320,
+    "sourceEnd": 2328,
+    "cues": [
+      {
+        "en": "Windows belong to the transparent stuff class.\nTheir predicted regions are shown in orange.",
+        "cn": "窗户对应透明设施类别，\n预测区域以橙色显示。"
+      },
+      {
+        "en": "Opaque objects in front of the glass\nshould be excluded from its mask.",
+        "cn": "玻璃前的不透明物体，\n不应被并入玻璃区域。"
+      },
+      {
+        "en": "Boundary errors remain near the curtain\nand around thin window frames.",
+        "cn": "窗帘附近与细窗框处，\n仍能观察到边界误差。"
+      },
+      {
+        "en": "Objects seen through a window differ\nfrom opaque objects placed in front of it.",
+        "cn": "透过窗户看到的物体，\n与遮在玻璃前的物体需要区分。"
+      }
+    ]
+  },
+  {
+    "id": "14-demo-hardware",
+    "sourceStart": 2328,
+    "sourceEnd": 2729,
+    "cues": [
+      {
+        "en": "This is the Xavier NX used in the project.\nThe camera connects through USB.",
+        "spoken": "This is the Xavier N X used in the project. The camera connects through U S B.",
+        "cn": "这是项目实际使用的 Xavier NX，\n摄像头通过 USB 接入。"
+      },
+      {
+        "en": "Inference and overlay display run on the board,\ncompleting the working segmentation system.",
+        "cn": "推理与叠加显示在板端完成，\n形成可运行的透明物体分割系统。"
+      }
+    ]
+  }
+]
